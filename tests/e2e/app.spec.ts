@@ -237,14 +237,12 @@ test("help page renders every command and passes axe", async ({ page }) => {
   await expectNoAxeViolations(page);
 });
 
-test("world page has the world overview and every region, and passes axe", async ({ page }) => {
+test("world page has the world overview, and passes axe", async ({ page }) => {
   await page.goto("./world.html");
   await expect(page.getByRole("heading", { level: 1, name: "Overview of the Discworld" })).toBeVisible();
-  await expect(page.locator("main p").nth(1)).toHaveText("You are looking at a map of the Discworld.");
+  await expect(page.locator("main p").first()).toHaveText("You are looking at a map of the Discworld.");
+  await expect(page.getByRole("link")).toHaveCount(0);
   await expect(page.getByText("lies the continent of Fourecks.")).toBeVisible();
-  // The app's "Type overview followed by a region" line is replaced by the regions themselves.
-  await expect(page.getByText("Type overview followed by a region")).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 3, name: "Uberwald" })).toBeVisible();
   await expectNoAxeViolations(page);
 });
 

@@ -30,7 +30,7 @@ export const WORLD_SUMMARY: string[] = [
   "Far to the southeast, across the Widdershins Ocean, lies the continent of Fourecks.",
 ];
 
-/** Said after WORLD_SUMMARY by the world command (not on world.html, which prints every section instead). */
+/** Said after WORLD_SUMMARY by the world command (not on world.html). */
 export const WORLD_MORE =
   "Type overview followed by a region for more: circle sea, ankh-morpork, sto plains, ramtops, skund, uberwald, south, klatch, agatean, or elsewhere.";
 

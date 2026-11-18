@@ -27,7 +27,7 @@ npm run build       # type-check and build static files into dist/
 | `src/commands/engine.ts` | Command handlers and player state. No DOM, so it is unit-tested directly. |
 | `src/data/store.ts`, `src/data/graph.ts` | SQL queries and the shortest-path graph used by `direction`. |
 | `src/describe/` | Game-format room block, exit names, compass maths. `location.ts` holds the street-name and map-position rules taken from Quow's `minimap describe`, printed after every room. |
-| `src/content/overview.ts` | World overview text, used by `world`, `overview <region>` and `world.html` (`src/world-page.ts`). **Draft: needs review by a player.** |
+| `src/content/overview.ts` | World overview text, used by `world` and `overview <region>`; `world.html` (`src/world-page.ts`) shows the `world` text. **Draft: needs review by a player.** |
 | `src/content/help-topics.ts` | The opening lines of `help` and the note pointing to help.html. |
 | `src/ui/` | Output and announcer, built-in voice, settings, command recall. |
 

@@ -1,0 +1,11 @@
+{
+  "name": "Discworld Map Reader",
+  "short_name": "Disc Map",
+  "description": "A text-only map of Discworld MUD for screen reader users.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#121212",
+  "lang": "en"
+}

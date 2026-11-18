@@ -1,0 +1,16 @@
+{
+  "db": "discworld.4a37eb78c2a3.db",
+  "version": "4a37eb78c2a3",
+  "bytes": 3174400,
+  "counts": {
+    "rooms": 18763,
+    "exits": 36899,
+    "shops": 1130,
+    "maps": 62,
+    "place_aliases": 241,
+    "landmarks": 47,
+    "map_parts": 21,
+    "region_groups": 56,
+    "map_world_anchor": 51
+  }
+}

@@ -1,0 +1,898 @@
+BEARINGS REPORT (source material for src/content/overview.ts)
+
+Directions use the whole-Disc map: north is up, y grows southward. Distances are map pixels.
+
+Landmarks on the whole-Disc map (world x, y):
+  Thursday's Island                    (3613, 96)  map 62  NOT walkable from AM
+  Bes Pelargic                         (3792, 1626)  map 17  NOT walkable from AM
+  the Windswept Ruins                  (450, 2920)  map 31  walkable from AM
+  Basilisk                             (84, 3289)  map 31  NOT walkable from AM
+  Sandstone Rock                       (280, 3466)  map 31  NOT walkable from AM
+  the ruins near Al Khali              (775, 3483)  map 31  walkable from AM
+  the Monolith                         (758, 3516)  map 31  NOT walkable from AM
+  the Barbarian summer camp in the Ramtops (2596, 3550)  map 38  walkable from AM
+  Huge Rock                            (290, 3574)  map 31  NOT walkable from AM
+  the Hunter's Camp                    (1912, 3610)  map 38  walkable from AM
+  the Klatchian Foreign Legion         (586, 3615)  map 31  walkable from AM
+  Holywood                             (1069, 3617)  map 45  walkable from AM
+  the Ramtops                          (1954, 3628)  map 38  walkable from AM
+  Gloomy Forest                        (1856, 3628)  map 38  walkable from AM
+  Ohulan-Cutash                        (1893, 3632)  map 38  walkable from AM
+  the Player Killer arena              (529, 3632)  map 31  walkable from AM
+  Blackglass                           (1940, 3661)  map 46  walkable from AM
+  the Giants' valley                   (2038, 3664)  map 38  walkable from AM
+  Bleak Prospect                       (1412, 3668)  map 45  walkable from AM
+  the Trading Post                     (546, 3673)  map 31  walkable from AM
+  Lancre pool                          (1919, 3678)  map 38  walkable from AM
+  Listener's Valley                    (2200, 3680)  map 38  walkable from AM
+  the Listening Monks                  (2238, 3681)  map 38  walkable from AM
+  Scrogden                             (1352, 3686)  map 45  walkable from AM
+  Djelibeybi                           (614, 3696)  map 23  walkable from AM
+  Dinky                                (1298, 3726)  map 45  walkable from AM
+  Ankh-Morpork                         (1174, 3731)  map 1  walkable from AM
+  Soyin                                (2072, 3731)  map 38  walkable from AM
+  Sto-Lat                              (1216, 3738)  map 39  walkable from AM
+  Sheepridge                           (1288, 3751)  map 45  walkable from AM
+  the Oasis                            (496, 3768)  map 31  walkable from AM
+  Ephebe                               (676, 3771)  map 25  walkable from AM
+  Death's Domain                       (1129, 3829)  map 45  walkable from AM
+  Il Drim                              (720, 3846)  map 31  walkable from AM
+  Hillshire                            (1514, 3846)  map 45  walkable from AM
+  Nowhere                              (1137, 3856)  map 45  walkable from AM
+  Pekan Ford                           (1508, 3865)  map 45  walkable from AM
+  the Skund wolf trail                 (1493, 3908)  map 57  walkable from AM
+  the Capture the Flag arena           (1036, 3940)  map 45  walkable from AM
+  the Grflx caves                      (1438, 3958)  map 29  NOT walkable from AM
+  Calh-Nhad                            (158, 3978)  map 99  NOT walkable from AM
+  the Grflx hut                        (1417, 4012)  map 45  walkable from AM
+  Monks of Cool                        (2043, 4150)  map 34  walkable from AM
+  Magpyr's Castle                      (2054, 4452)  map 15  NOT walkable from AM
+  Escrow                               (2014, 4473)  map 46  walkable from AM
+  Dave's tree                          (2000, 4494)  map 46  NOT walkable from AM
+  the Barbarian winter camp near Escrow (2992, 4695)  map 46  walkable from AM
+
+From Ankh-Morpork (AM) to each landmark:
+  Sto-Lat                              east           43
+  Death's Domain                       southwest     108
+  Sheepridge                           east          116
+  Dinky                                east          125
+  Nowhere                              south         131
+  Holywood                             northwest     155
+  Scrogden                             east          183
+  Bleak Prospect                       east          246
+  the Capture the Flag arena           southwest     250
+  the Grflx caves                      southeast     349
+  Hillshire                            east          359
+  Pekan Ford                           east          360
+  the Skund wolf trail                 southeast     365
+  the Grflx hut                        southeast     371
+  the Monolith                         northwest     468
+  Il Drim                              west          469
+  the ruins near Al Khali              northwest     470
+  Ephebe                               west          500
+  Djelibeybi                           west          561
+  the Klatchian Foreign Legion         west          599
+  the Trading Post                     west          630
+  the Player Killer arena              west          653
+  the Oasis                            west          678
+  Gloomy Forest                        east          690
+  Ohulan-Cutash                        east          726
+  Lancre pool                          east          747
+  the Hunter's Camp                    east          747
+  Blackglass                           east          769
+  the Ramtops                          east          786
+  the Giants' valley                   east          866
+  Soyin                                east          898
+  Huge Rock                            west          898
+  Sandstone Rock                       west          932
+  Monks of Cool                        southeast     965
+  Listener's Valley                    east         1027
+  Calh-Nhad                            west         1046
+  the Listening Monks                  east         1065
+  the Windswept Ruins                  northwest    1086
+  Escrow                               southeast    1121
+  Dave's tree                          southeast    1124
+  Magpyr's Castle                      southeast    1138
+  Basilisk                             west         1176
+  the Barbarian summer camp in the Ramtops east         1434
+  the Barbarian winter camp near Escrow southeast    2058
+  Bes Pelargic                         northeast    3359
+  Thursday's Island                    northeast    4377
+
+Pairwise bearings between landmarks (from -> to: direction, distance):
+  Basilisk -> Sandstone Rock: southeast, 264
+  Basilisk -> Huge Rock: southeast, 351
+  Basilisk -> the Player Killer arena: southeast, 561
+  Basilisk -> the Klatchian Foreign Legion: southeast, 598
+  Basilisk -> the Windswept Ruins: northeast, 519
+  Sandstone Rock -> Basilisk: northwest, 264
+  Sandstone Rock -> Huge Rock: south, 109
+  Sandstone Rock -> the Player Killer arena: southeast, 299
+  Sandstone Rock -> the Klatchian Foreign Legion: southeast, 340
+  Sandstone Rock -> the Trading Post: southeast, 337
+  Sandstone Rock -> Djelibeybi: southeast, 406
+  Sandstone Rock -> the Monolith: east, 481
+  Sandstone Rock -> the ruins near Al Khali: east, 495
+  Sandstone Rock -> Ephebe: southeast, 500
+  Sandstone Rock -> the Oasis: southeast, 371
+  Sandstone Rock -> Calh-Nhad: south, 527
+  Sandstone Rock -> Il Drim: southeast, 581
+  Sandstone Rock -> the Windswept Ruins: north, 572
+  Huge Rock -> Basilisk: northwest, 351
+  Huge Rock -> Sandstone Rock: north, 109
+  Huge Rock -> the Player Killer arena: east, 246
+  Huge Rock -> the Klatchian Foreign Legion: east, 299
+  Huge Rock -> the Trading Post: east, 275
+  Huge Rock -> Djelibeybi: east, 347
+  Huge Rock -> the Monolith: east, 472
+  Huge Rock -> the ruins near Al Khali: east, 494
+  Huge Rock -> Ephebe: southeast, 434
+  Huge Rock -> the Oasis: southeast, 283
+  Huge Rock -> Calh-Nhad: south, 425
+  Huge Rock -> Il Drim: southeast, 509
+  the Player Killer arena -> Basilisk: northwest, 561
+  the Player Killer arena -> Sandstone Rock: northwest, 299
+  the Player Killer arena -> Huge Rock: west, 246
+  the Player Killer arena -> the Klatchian Foreign Legion: east, 59
+  the Player Killer arena -> the Trading Post: southeast, 45
+  the Player Killer arena -> Djelibeybi: southeast, 106
+  the Player Killer arena -> the Monolith: northeast, 256
+  the Player Killer arena -> the ruins near Al Khali: northeast, 288
+  the Player Killer arena -> Ephebe: southeast, 202
+  the Player Killer arena -> the Oasis: south, 139
+  the Player Killer arena -> Calh-Nhad: southwest, 508
+  the Player Killer arena -> Il Drim: southeast, 287
+  the Player Killer arena -> the Capture the Flag arena: southeast, 593
+  the Player Killer arena -> Holywood: east, 540
+  the Klatchian Foreign Legion -> Basilisk: northwest, 598
+  the Klatchian Foreign Legion -> Sandstone Rock: northwest, 340
+  the Klatchian Foreign Legion -> Huge Rock: west, 299
+  the Klatchian Foreign Legion -> the Player Killer arena: west, 59
+  the Klatchian Foreign Legion -> the Trading Post: southwest, 70
+  the Klatchian Foreign Legion -> Djelibeybi: south, 86
+  the Klatchian Foreign Legion -> the Monolith: northeast, 198
+  the Klatchian Foreign Legion -> the ruins near Al Khali: northeast, 231
+  the Klatchian Foreign Legion -> Ephebe: southeast, 180
+  the Klatchian Foreign Legion -> the Oasis: southwest, 177
+  the Klatchian Foreign Legion -> Calh-Nhad: southwest, 562
+  the Klatchian Foreign Legion -> Il Drim: southeast, 267
+  the Klatchian Foreign Legion -> the Capture the Flag arena: southeast, 555
+  the Klatchian Foreign Legion -> Death's Domain: east, 584
+  the Klatchian Foreign Legion -> Ankh-Morpork: east, 599
+  the Klatchian Foreign Legion -> Holywood: east, 483
+  the Trading Post -> Sandstone Rock: northwest, 337
+  the Trading Post -> Huge Rock: west, 275
+  the Trading Post -> the Player Killer arena: northwest, 45
+  the Trading Post -> the Klatchian Foreign Legion: northeast, 70
+  the Trading Post -> Djelibeybi: east, 71
+  the Trading Post -> the Monolith: northeast, 263
+  the Trading Post -> the ruins near Al Khali: northeast, 297
+  the Trading Post -> Ephebe: southeast, 162
+  the Trading Post -> the Oasis: southwest, 107
+  the Trading Post -> Calh-Nhad: southwest, 494
+  the Trading Post -> Il Drim: southeast, 245
+  the Trading Post -> the Capture the Flag arena: southeast, 558
+  the Trading Post -> Holywood: east, 525
+  Djelibeybi -> Sandstone Rock: northwest, 406
+  Djelibeybi -> Huge Rock: west, 347
+  Djelibeybi -> the Player Killer arena: northwest, 106
+  Djelibeybi -> the Klatchian Foreign Legion: north, 86
+  Djelibeybi -> the Trading Post: west, 71
+  Djelibeybi -> the Monolith: northeast, 230
+  Djelibeybi -> the ruins near Al Khali: northeast, 267
+  Djelibeybi -> Ephebe: southeast, 97
+  Djelibeybi -> the Oasis: southwest, 138
+  Djelibeybi -> Calh-Nhad: southwest, 536
+  Djelibeybi -> Il Drim: southeast, 184
+  Djelibeybi -> the Capture the Flag arena: southeast, 488
+  Djelibeybi -> Death's Domain: east, 532
+  Djelibeybi -> Nowhere: east, 547
+  Djelibeybi -> Ankh-Morpork: east, 561
+  Djelibeybi -> Holywood: east, 462
+  the Monolith -> Sandstone Rock: west, 481
+  the Monolith -> Huge Rock: west, 472
+  the Monolith -> the Player Killer arena: southwest, 256
+  the Monolith -> the Klatchian Foreign Legion: southwest, 198
+  the Monolith -> the Trading Post: southwest, 263
+  the Monolith -> Djelibeybi: southwest, 230
+  the Monolith -> the ruins near Al Khali: northeast, 38
+  the Monolith -> Ephebe: south, 267
+  the Monolith -> the Oasis: southwest, 362
+  the Monolith -> Il Drim: south, 332
+  the Monolith -> the Capture the Flag arena: southeast, 506
+  the Monolith -> Death's Domain: southeast, 485
+  the Monolith -> Nowhere: southeast, 509
+  the Monolith -> Ankh-Morpork: southeast, 468
+  the Monolith -> Holywood: east, 327
+  the Monolith -> Sto-Lat: southeast, 509
+  the Monolith -> Sheepridge: southeast, 580
+  the Monolith -> Dinky: east, 580
+  the ruins near Al Khali -> Sandstone Rock: west, 495
+  the ruins near Al Khali -> Huge Rock: west, 494
+  the ruins near Al Khali -> the Player Killer arena: southwest, 288
+  the ruins near Al Khali -> the Klatchian Foreign Legion: southwest, 231
+  the ruins near Al Khali -> the Trading Post: southwest, 297
+  the ruins near Al Khali -> Djelibeybi: southwest, 267
+  the ruins near Al Khali -> the Monolith: southwest, 38
+  the ruins near Al Khali -> Ephebe: south, 305
+  the ruins near Al Khali -> the Oasis: southwest, 398
+  the ruins near Al Khali -> Il Drim: south, 368
+  the ruins near Al Khali -> the Capture the Flag arena: southeast, 526
+  the ruins near Al Khali -> Death's Domain: southeast, 495
+  the ruins near Al Khali -> Nowhere: southeast, 520
+  the ruins near Al Khali -> Ankh-Morpork: southeast, 470
+  the ruins near Al Khali -> Holywood: southeast, 323
+  the ruins near Al Khali -> Sto-Lat: southeast, 510
+  the ruins near Al Khali -> Sheepridge: southeast, 579
+  the ruins near Al Khali -> Dinky: southeast, 577
+  Ephebe -> Sandstone Rock: northwest, 500
+  Ephebe -> Huge Rock: northwest, 434
+  Ephebe -> the Player Killer arena: northwest, 202
+  Ephebe -> the Klatchian Foreign Legion: northwest, 180
+  Ephebe -> the Trading Post: northwest, 162
+  Ephebe -> Djelibeybi: northwest, 97
+  Ephebe -> the Monolith: north, 267
+  Ephebe -> the ruins near Al Khali: north, 305
+  Ephebe -> the Oasis: west, 180
+  Ephebe -> Calh-Nhad: west, 558
+  Ephebe -> Il Drim: southeast, 87
+  Ephebe -> the Capture the Flag arena: southeast, 398
+  Ephebe -> Death's Domain: east, 457
+  Ephebe -> Nowhere: east, 469
+  Ephebe -> Ankh-Morpork: east, 500
+  Ephebe -> Holywood: east, 422
+  Ephebe -> Sto-Lat: east, 541
+  the Oasis -> Sandstone Rock: northwest, 371
+  the Oasis -> Huge Rock: northwest, 283
+  the Oasis -> the Player Killer arena: north, 139
+  the Oasis -> the Klatchian Foreign Legion: northeast, 177
+  the Oasis -> the Trading Post: northeast, 107
+  the Oasis -> Djelibeybi: northeast, 138
+  the Oasis -> the Monolith: northeast, 362
+  the Oasis -> the ruins near Al Khali: northeast, 398
+  the Oasis -> Ephebe: east, 180
+  the Oasis -> Calh-Nhad: southwest, 399
+  the Oasis -> Il Drim: east, 237
+  the Oasis -> the Capture the Flag arena: east, 567
+  the Oasis -> Holywood: east, 592
+  Calh-Nhad -> Sandstone Rock: north, 527
+  Calh-Nhad -> Huge Rock: north, 425
+  Calh-Nhad -> the Player Killer arena: northeast, 508
+  Calh-Nhad -> the Klatchian Foreign Legion: northeast, 562
+  Calh-Nhad -> the Trading Post: northeast, 494
+  Calh-Nhad -> Djelibeybi: northeast, 536
+  Calh-Nhad -> Ephebe: east, 558
+  Calh-Nhad -> the Oasis: northeast, 399
+  Calh-Nhad -> Il Drim: east, 577
+  Il Drim -> Sandstone Rock: northwest, 581
+  Il Drim -> Huge Rock: northwest, 509
+  Il Drim -> the Player Killer arena: northwest, 287
+  Il Drim -> the Klatchian Foreign Legion: northwest, 267
+  Il Drim -> the Trading Post: northwest, 245
+  Il Drim -> Djelibeybi: northwest, 184
+  Il Drim -> the Monolith: north, 332
+  Il Drim -> the ruins near Al Khali: north, 368
+  Il Drim -> Ephebe: northwest, 87
+  Il Drim -> the Oasis: west, 237
+  Il Drim -> Calh-Nhad: west, 577
+  Il Drim -> the Capture the Flag arena: east, 330
+  Il Drim -> Death's Domain: east, 410
+  Il Drim -> Nowhere: east, 418
+  Il Drim -> Ankh-Morpork: east, 469
+  Il Drim -> Holywood: northeast, 418
+  Il Drim -> Sto-Lat: east, 509
+  Il Drim -> Sheepridge: east, 577
+  Il Drim -> Dinky: east, 591
+  the Capture the Flag arena -> the Player Killer arena: northwest, 593
+  the Capture the Flag arena -> the Klatchian Foreign Legion: northwest, 555
+  the Capture the Flag arena -> the Trading Post: northwest, 558
+  the Capture the Flag arena -> Djelibeybi: northwest, 488
+  the Capture the Flag arena -> the Monolith: northwest, 506
+  the Capture the Flag arena -> the ruins near Al Khali: northwest, 526
+  the Capture the Flag arena -> Ephebe: northwest, 398
+  the Capture the Flag arena -> the Oasis: west, 567
+  the Capture the Flag arena -> Il Drim: west, 330
+  the Capture the Flag arena -> Death's Domain: northeast, 144
+  the Capture the Flag arena -> Nowhere: northeast, 130
+  the Capture the Flag arena -> Ankh-Morpork: northeast, 250
+  the Capture the Flag arena -> Holywood: north, 324
+  the Capture the Flag arena -> Sto-Lat: northeast, 270
+  the Capture the Flag arena -> Sheepridge: northeast, 315
+  the Capture the Flag arena -> Dinky: northeast, 338
+  the Capture the Flag arena -> Scrogden: northeast, 404
+  the Capture the Flag arena -> Bleak Prospect: northeast, 463
+  the Capture the Flag arena -> Hillshire: east, 486
+  the Capture the Flag arena -> Pekan Ford: east, 478
+  the Capture the Flag arena -> the Skund wolf trail: east, 458
+  the Capture the Flag arena -> the Grflx caves: east, 402
+  the Capture the Flag arena -> the Grflx hut: east, 387
+  Death's Domain -> the Klatchian Foreign Legion: west, 584
+  Death's Domain -> Djelibeybi: west, 532
+  Death's Domain -> the Monolith: northwest, 485
+  Death's Domain -> the ruins near Al Khali: northwest, 495
+  Death's Domain -> Ephebe: west, 457
+  Death's Domain -> Il Drim: west, 410
+  Death's Domain -> the Capture the Flag arena: southwest, 144
+  Death's Domain -> Nowhere: south, 29
+  Death's Domain -> Ankh-Morpork: northeast, 108
+  Death's Domain -> Holywood: north, 220
+  Death's Domain -> Sto-Lat: northeast, 126
+  Death's Domain -> Sheepridge: northeast, 178
+  Death's Domain -> Dinky: northeast, 198
+  Death's Domain -> Scrogden: northeast, 265
+  Death's Domain -> Bleak Prospect: northeast, 325
+  Death's Domain -> Hillshire: east, 385
+  Death's Domain -> Pekan Ford: east, 381
+  Death's Domain -> the Skund wolf trail: east, 373
+  Death's Domain -> the Grflx caves: southeast, 335
+  Death's Domain -> the Grflx hut: southeast, 341
+  Nowhere -> Djelibeybi: west, 547
+  Nowhere -> the Monolith: northwest, 509
+  Nowhere -> the ruins near Al Khali: northwest, 520
+  Nowhere -> Ephebe: west, 469
+  Nowhere -> Il Drim: west, 418
+  Nowhere -> the Capture the Flag arena: southwest, 130
+  Nowhere -> Death's Domain: north, 29
+  Nowhere -> Ankh-Morpork: north, 131
+  Nowhere -> Holywood: north, 249
+  Nowhere -> Sto-Lat: northeast, 142
+  Nowhere -> Sheepridge: northeast, 185
+  Nowhere -> Dinky: northeast, 208
+  Nowhere -> Scrogden: northeast, 274
+  Nowhere -> Bleak Prospect: northeast, 333
+  Nowhere -> Hillshire: east, 377
+  Nowhere -> Pekan Ford: east, 372
+  Nowhere -> the Skund wolf trail: east, 360
+  Nowhere -> the Grflx caves: east, 318
+  Nowhere -> the Grflx hut: southeast, 320
+  Ankh-Morpork -> the Klatchian Foreign Legion: west, 599
+  Ankh-Morpork -> Djelibeybi: west, 561
+  Ankh-Morpork -> the Monolith: northwest, 468
+  Ankh-Morpork -> the ruins near Al Khali: northwest, 470
+  Ankh-Morpork -> Ephebe: west, 500
+  Ankh-Morpork -> Il Drim: west, 469
+  Ankh-Morpork -> the Capture the Flag arena: southwest, 250
+  Ankh-Morpork -> Death's Domain: southwest, 108
+  Ankh-Morpork -> Nowhere: south, 131
+  Ankh-Morpork -> Holywood: northwest, 155
+  Ankh-Morpork -> Sto-Lat: east, 43
+  Ankh-Morpork -> Sheepridge: east, 116
+  Ankh-Morpork -> Dinky: east, 125
+  Ankh-Morpork -> Scrogden: east, 183
+  Ankh-Morpork -> Bleak Prospect: east, 246
+  Ankh-Morpork -> Hillshire: east, 359
+  Ankh-Morpork -> Pekan Ford: east, 360
+  Ankh-Morpork -> the Skund wolf trail: southeast, 365
+  Ankh-Morpork -> the Grflx caves: southeast, 349
+  Ankh-Morpork -> the Grflx hut: southeast, 371
+  Holywood -> the Player Killer arena: west, 540
+  Holywood -> the Klatchian Foreign Legion: west, 483
+  Holywood -> the Trading Post: west, 525
+  Holywood -> Djelibeybi: west, 462
+  Holywood -> the Monolith: west, 327
+  Holywood -> the ruins near Al Khali: northwest, 323
+  Holywood -> Ephebe: west, 422
+  Holywood -> the Oasis: west, 592
+  Holywood -> Il Drim: southwest, 418
+  Holywood -> the Capture the Flag arena: south, 324
+  Holywood -> Death's Domain: south, 220
+  Holywood -> Nowhere: south, 249
+  Holywood -> Ankh-Morpork: southeast, 155
+  Holywood -> Sto-Lat: southeast, 191
+  Holywood -> Sheepridge: southeast, 257
+  Holywood -> Dinky: southeast, 254
+  Holywood -> Scrogden: east, 291
+  Holywood -> Bleak Prospect: east, 346
+  Holywood -> Hillshire: southeast, 500
+  Holywood -> Pekan Ford: southeast, 505
+  Holywood -> the Skund wolf trail: southeast, 515
+  Holywood -> the Grflx caves: southeast, 503
+  Holywood -> the Grflx hut: southeast, 526
+  Sto-Lat -> the Monolith: northwest, 509
+  Sto-Lat -> the ruins near Al Khali: northwest, 510
+  Sto-Lat -> Ephebe: west, 541
+  Sto-Lat -> Il Drim: west, 509
+  Sto-Lat -> the Capture the Flag arena: southwest, 270
+  Sto-Lat -> Death's Domain: southwest, 126
+  Sto-Lat -> Nowhere: southwest, 142
+  Sto-Lat -> Ankh-Morpork: west, 43
+  Sto-Lat -> Holywood: northwest, 191
+  Sto-Lat -> Sheepridge: east, 73
+  Sto-Lat -> Dinky: east, 83
+  Sto-Lat -> Scrogden: east, 145
+  Sto-Lat -> Bleak Prospect: east, 207
+  Sto-Lat -> Hillshire: east, 316
+  Sto-Lat -> Pekan Ford: southeast, 318
+  Sto-Lat -> the Skund wolf trail: southeast, 325
+  Sto-Lat -> the Grflx caves: southeast, 312
+  Sto-Lat -> the Grflx hut: southeast, 339
+  Sheepridge -> the Monolith: northwest, 580
+  Sheepridge -> the ruins near Al Khali: northwest, 579
+  Sheepridge -> Il Drim: west, 577
+  Sheepridge -> the Capture the Flag arena: southwest, 315
+  Sheepridge -> Death's Domain: southwest, 178
+  Sheepridge -> Nowhere: southwest, 185
+  Sheepridge -> Ankh-Morpork: west, 116
+  Sheepridge -> Holywood: northwest, 257
+  Sheepridge -> Sto-Lat: west, 73
+  Sheepridge -> Dinky: north, 27
+  Sheepridge -> Scrogden: northeast, 91
+  Sheepridge -> Bleak Prospect: northeast, 148
+  Sheepridge -> Hillshire: southeast, 244
+  Sheepridge -> Pekan Ford: southeast, 248
+  Sheepridge -> the Skund wolf trail: southeast, 258
+  Sheepridge -> the Grflx caves: southeast, 256
+  Sheepridge -> the Grflx hut: southeast, 291
+  Sheepridge -> Gloomy Forest: east, 581
+  Dinky -> the Monolith: west, 580
+  Dinky -> the ruins near Al Khali: northwest, 577
+  Dinky -> Il Drim: west, 591
+  Dinky -> the Capture the Flag arena: southwest, 338
+  Dinky -> Death's Domain: southwest, 198
+  Dinky -> Nowhere: southwest, 208
+  Dinky -> Ankh-Morpork: west, 125
+  Dinky -> Holywood: northwest, 254
+  Dinky -> Sto-Lat: west, 83
+  Dinky -> Sheepridge: south, 27
+  Dinky -> Scrogden: northeast, 67
+  Dinky -> Bleak Prospect: northeast, 127
+  Dinky -> Hillshire: southeast, 246
+  Dinky -> Pekan Ford: southeast, 252
+  Dinky -> the Skund wolf trail: southeast, 267
+  Dinky -> the Grflx caves: southeast, 271
+  Dinky -> the Grflx hut: southeast, 310
+  Dinky -> Gloomy Forest: east, 566
+  Scrogden -> the Capture the Flag arena: southwest, 404
+  Scrogden -> Death's Domain: southwest, 265
+  Scrogden -> Nowhere: southwest, 274
+  Scrogden -> Ankh-Morpork: west, 183
+  Scrogden -> Holywood: west, 291
+  Scrogden -> Sto-Lat: west, 145
+  Scrogden -> Sheepridge: southwest, 91
+  Scrogden -> Dinky: southwest, 67
+  Scrogden -> Bleak Prospect: east, 62
+  Scrogden -> Hillshire: southeast, 227
+  Scrogden -> Pekan Ford: southeast, 237
+  Scrogden -> the Skund wolf trail: southeast, 263
+  Scrogden -> the Grflx caves: south, 285
+  Scrogden -> the Grflx hut: south, 332
+  Scrogden -> Gloomy Forest: east, 507
+  Scrogden -> Lancre pool: east, 567
+  Scrogden -> Ohulan-Cutash: east, 544
+  Scrogden -> the Hunter's Camp: east, 565
+  Scrogden -> Blackglass: east, 589
+  Bleak Prospect -> the Capture the Flag arena: southwest, 463
+  Bleak Prospect -> Death's Domain: southwest, 325
+  Bleak Prospect -> Nowhere: southwest, 333
+  Bleak Prospect -> Ankh-Morpork: west, 246
+  Bleak Prospect -> Holywood: west, 346
+  Bleak Prospect -> Sto-Lat: west, 207
+  Bleak Prospect -> Sheepridge: southwest, 148
+  Bleak Prospect -> Dinky: southwest, 127
+  Bleak Prospect -> Scrogden: west, 62
+  Bleak Prospect -> Hillshire: southeast, 206
+  Bleak Prospect -> Pekan Ford: southeast, 220
+  Bleak Prospect -> the Skund wolf trail: south, 254
+  Bleak Prospect -> the Grflx caves: south, 291
+  Bleak Prospect -> the Grflx hut: south, 344
+  Bleak Prospect -> Gloomy Forest: east, 446
+  Bleak Prospect -> Lancre pool: east, 508
+  Bleak Prospect -> Ohulan-Cutash: east, 483
+  Bleak Prospect -> the Hunter's Camp: east, 503
+  Bleak Prospect -> the Ramtops: east, 544
+  Bleak Prospect -> Blackglass: east, 529
+  Hillshire -> the Capture the Flag arena: west, 486
+  Hillshire -> Death's Domain: west, 385
+  Hillshire -> Nowhere: west, 377
+  Hillshire -> Ankh-Morpork: west, 359
+  Hillshire -> Holywood: northwest, 500
+  Hillshire -> Sto-Lat: west, 316
+  Hillshire -> Sheepridge: northwest, 244
+  Hillshire -> Dinky: northwest, 246
+  Hillshire -> Scrogden: northwest, 227
+  Hillshire -> Bleak Prospect: northwest, 206
+  Hillshire -> Pekan Ford: south, 19
+  Hillshire -> the Skund wolf trail: south, 65
+  Hillshire -> the Grflx caves: southwest, 134
+  Hillshire -> the Grflx hut: southwest, 192
+  Hillshire -> Soyin: east, 570
+  Hillshire -> the Giants' valley: east, 555
+  Hillshire -> Gloomy Forest: northeast, 406
+  Hillshire -> Lancre pool: northeast, 439
+  Hillshire -> Ohulan-Cutash: northeast, 436
+  Hillshire -> the Hunter's Camp: northeast, 463
+  Hillshire -> the Ramtops: northeast, 491
+  Hillshire -> Blackglass: northeast, 465
+  Pekan Ford -> the Capture the Flag arena: west, 478
+  Pekan Ford -> Death's Domain: west, 381
+  Pekan Ford -> Nowhere: west, 372
+  Pekan Ford -> Ankh-Morpork: west, 360
+  Pekan Ford -> Holywood: northwest, 505
+  Pekan Ford -> Sto-Lat: northwest, 318
+  Pekan Ford -> Sheepridge: northwest, 248
+  Pekan Ford -> Dinky: northwest, 252
+  Pekan Ford -> Scrogden: northwest, 237
+  Pekan Ford -> Bleak Prospect: northwest, 220
+  Pekan Ford -> Hillshire: north, 19
+  Pekan Ford -> the Skund wolf trail: south, 46
+  Pekan Ford -> the Grflx caves: southwest, 116
+  Pekan Ford -> the Grflx hut: southwest, 173
+  Pekan Ford -> Soyin: east, 579
+  Pekan Ford -> the Giants' valley: east, 566
+  Pekan Ford -> Gloomy Forest: northeast, 420
+  Pekan Ford -> Lancre pool: northeast, 451
+  Pekan Ford -> Ohulan-Cutash: northeast, 450
+  Pekan Ford -> the Hunter's Camp: northeast, 477
+  Pekan Ford -> the Ramtops: northeast, 504
+  Pekan Ford -> Blackglass: northeast, 477
+  the Skund wolf trail -> the Capture the Flag arena: west, 458
+  the Skund wolf trail -> Death's Domain: west, 373
+  the Skund wolf trail -> Nowhere: west, 360
+  the Skund wolf trail -> Ankh-Morpork: northwest, 365
+  the Skund wolf trail -> Holywood: northwest, 515
+  the Skund wolf trail -> Sto-Lat: northwest, 325
+  the Skund wolf trail -> Sheepridge: northwest, 258
+  the Skund wolf trail -> Dinky: northwest, 267
+  the Skund wolf trail -> Scrogden: northwest, 263
+  the Skund wolf trail -> Bleak Prospect: north, 254
+  the Skund wolf trail -> Hillshire: north, 65
+  the Skund wolf trail -> Pekan Ford: north, 46
+  the Skund wolf trail -> the Grflx caves: southwest, 74
+  the Skund wolf trail -> the Grflx hut: southwest, 128
+  the Skund wolf trail -> the Giants' valley: northeast, 597
+  the Skund wolf trail -> Gloomy Forest: northeast, 458
+  the Skund wolf trail -> Lancre pool: northeast, 485
+  the Skund wolf trail -> Ohulan-Cutash: northeast, 487
+  the Skund wolf trail -> the Hunter's Camp: northeast, 514
+  the Skund wolf trail -> the Ramtops: northeast, 539
+  the Skund wolf trail -> Blackglass: northeast, 511
+  the Grflx caves -> the Capture the Flag arena: west, 402
+  the Grflx caves -> Death's Domain: northwest, 335
+  the Grflx caves -> Nowhere: west, 318
+  the Grflx caves -> Ankh-Morpork: northwest, 349
+  the Grflx caves -> Holywood: northwest, 503
+  the Grflx caves -> Sto-Lat: northwest, 312
+  the Grflx caves -> Sheepridge: northwest, 256
+  the Grflx caves -> Dinky: northwest, 271
+  the Grflx caves -> Scrogden: north, 285
+  the Grflx caves -> Bleak Prospect: north, 291
+  the Grflx caves -> Hillshire: northeast, 134
+  the Grflx caves -> Pekan Ford: northeast, 116
+  the Grflx caves -> the Skund wolf trail: northeast, 74
+  the Grflx caves -> the Grflx hut: south, 58
+  the Grflx caves -> Gloomy Forest: northeast, 532
+  the Grflx caves -> Lancre pool: northeast, 556
+  the Grflx caves -> Ohulan-Cutash: northeast, 560
+  the Grflx caves -> the Hunter's Camp: northeast, 588
+  the Grflx caves -> Blackglass: northeast, 583
+  the Grflx hut -> the Capture the Flag arena: west, 387
+  the Grflx hut -> Death's Domain: northwest, 341
+  the Grflx hut -> Nowhere: northwest, 320
+  the Grflx hut -> Ankh-Morpork: northwest, 371
+  the Grflx hut -> Holywood: northwest, 526
+  the Grflx hut -> Sto-Lat: northwest, 339
+  the Grflx hut -> Sheepridge: northwest, 291
+  the Grflx hut -> Dinky: northwest, 310
+  the Grflx hut -> Scrogden: north, 332
+  the Grflx hut -> Bleak Prospect: north, 344
+  the Grflx hut -> Hillshire: northeast, 192
+  the Grflx hut -> Pekan Ford: northeast, 173
+  the Grflx hut -> the Skund wolf trail: northeast, 128
+  the Grflx hut -> the Grflx caves: north, 58
+  the Grflx hut -> Gloomy Forest: northeast, 583
+  Dave's tree -> Escrow: northeast, 26
+  Dave's tree -> Magpyr's Castle: northeast, 70
+  Dave's tree -> Monks of Cool: north, 347
+  Escrow -> Dave's tree: southwest, 26
+  Escrow -> Magpyr's Castle: northeast, 45
+  Escrow -> Monks of Cool: north, 325
+  Magpyr's Castle -> Dave's tree: southwest, 70
+  Magpyr's Castle -> Escrow: southwest, 45
+  Magpyr's Castle -> Monks of Cool: north, 302
+  Monks of Cool -> Dave's tree: south, 347
+  Monks of Cool -> Escrow: south, 325
+  Monks of Cool -> Magpyr's Castle: south, 302
+  Monks of Cool -> Soyin: north, 420
+  Monks of Cool -> the Listening Monks: northeast, 507
+  Monks of Cool -> Listener's Valley: north, 495
+  Monks of Cool -> the Giants' valley: north, 486
+  Monks of Cool -> Gloomy Forest: north, 554
+  Monks of Cool -> Lancre pool: north, 488
+  Monks of Cool -> Ohulan-Cutash: north, 539
+  Monks of Cool -> the Hunter's Camp: north, 556
+  Monks of Cool -> the Ramtops: north, 530
+  Monks of Cool -> Blackglass: north, 499
+  Soyin -> Hillshire: west, 570
+  Soyin -> Pekan Ford: west, 579
+  Soyin -> Monks of Cool: south, 420
+  Soyin -> the Listening Monks: east, 173
+  Soyin -> Listener's Valley: east, 138
+  Soyin -> the Giants' valley: northwest, 75
+  Soyin -> Gloomy Forest: northwest, 239
+  Soyin -> Lancre pool: west, 162
+  Soyin -> Ohulan-Cutash: northwest, 205
+  Soyin -> the Hunter's Camp: northwest, 201
+  Soyin -> the Ramtops: northwest, 157
+  Soyin -> Blackglass: northwest, 149
+  Soyin -> the Barbarian summer camp in the Ramtops: east, 555
+  the Listening Monks -> Monks of Cool: southwest, 507
+  the Listening Monks -> Soyin: west, 173
+  the Listening Monks -> Listener's Valley: west, 38
+  the Listening Monks -> the Giants' valley: west, 201
+  the Listening Monks -> Gloomy Forest: west, 385
+  the Listening Monks -> Lancre pool: west, 319
+  the Listening Monks -> Ohulan-Cutash: west, 348
+  the Listening Monks -> the Hunter's Camp: west, 334
+  the Listening Monks -> the Ramtops: west, 289
+  the Listening Monks -> Blackglass: west, 298
+  the Listening Monks -> the Barbarian summer camp in the Ramtops: east, 382
+  Listener's Valley -> Monks of Cool: south, 495
+  Listener's Valley -> Soyin: west, 138
+  Listener's Valley -> the Listening Monks: east, 38
+  Listener's Valley -> the Giants' valley: west, 163
+  Listener's Valley -> Gloomy Forest: west, 348
+  Listener's Valley -> Lancre pool: west, 281
+  Listener's Valley -> Ohulan-Cutash: west, 311
+  Listener's Valley -> the Hunter's Camp: west, 297
+  Listener's Valley -> the Ramtops: west, 252
+  Listener's Valley -> Blackglass: west, 261
+  Listener's Valley -> the Barbarian summer camp in the Ramtops: east, 417
+  the Giants' valley -> Hillshire: west, 555
+  the Giants' valley -> Pekan Ford: west, 566
+  the Giants' valley -> the Skund wolf trail: southwest, 597
+  the Giants' valley -> Monks of Cool: south, 486
+  the Giants' valley -> Soyin: southeast, 75
+  the Giants' valley -> the Listening Monks: east, 201
+  the Giants' valley -> Listener's Valley: east, 163
+  the Giants' valley -> Gloomy Forest: west, 185
+  the Giants' valley -> Lancre pool: west, 119
+  the Giants' valley -> Ohulan-Cutash: west, 148
+  the Giants' valley -> the Hunter's Camp: northwest, 137
+  the Giants' valley -> the Ramtops: northwest, 92
+  the Giants' valley -> Blackglass: west, 98
+  the Giants' valley -> the Barbarian summer camp in the Ramtops: east, 571
+  Gloomy Forest -> Sheepridge: west, 581
+  Gloomy Forest -> Dinky: west, 566
+  Gloomy Forest -> Scrogden: west, 507
+  Gloomy Forest -> Bleak Prospect: west, 446
+  Gloomy Forest -> Hillshire: southwest, 406
+  Gloomy Forest -> Pekan Ford: southwest, 420
+  Gloomy Forest -> the Skund wolf trail: southwest, 458
+  Gloomy Forest -> the Grflx caves: southwest, 532
+  Gloomy Forest -> the Grflx hut: southwest, 583
+  Gloomy Forest -> Monks of Cool: south, 554
+  Gloomy Forest -> Soyin: southeast, 239
+  Gloomy Forest -> the Listening Monks: east, 385
+  Gloomy Forest -> Listener's Valley: east, 348
+  Gloomy Forest -> the Giants' valley: east, 185
+  Gloomy Forest -> Lancre pool: southeast, 80
+  Gloomy Forest -> Ohulan-Cutash: east, 37
+  Gloomy Forest -> the Hunter's Camp: east, 59
+  Gloomy Forest -> the Ramtops: east, 98
+  Gloomy Forest -> Blackglass: east, 90
+  Lancre pool -> Scrogden: west, 567
+  Lancre pool -> Bleak Prospect: west, 508
+  Lancre pool -> Hillshire: southwest, 439
+  Lancre pool -> Pekan Ford: southwest, 451
+  Lancre pool -> the Skund wolf trail: southwest, 485
+  Lancre pool -> the Grflx caves: southwest, 556
+  Lancre pool -> Monks of Cool: south, 488
+  Lancre pool -> Soyin: east, 162
+  Lancre pool -> the Listening Monks: east, 319
+  Lancre pool -> Listener's Valley: east, 281
+  Lancre pool -> the Giants' valley: east, 119
+  Lancre pool -> Gloomy Forest: northwest, 80
+  Lancre pool -> Ohulan-Cutash: northwest, 53
+  Lancre pool -> the Hunter's Camp: north, 68
+  Lancre pool -> the Ramtops: northeast, 61
+  Lancre pool -> Blackglass: northeast, 27
+  Ohulan-Cutash -> Scrogden: west, 544
+  Ohulan-Cutash -> Bleak Prospect: west, 483
+  Ohulan-Cutash -> Hillshire: southwest, 436
+  Ohulan-Cutash -> Pekan Ford: southwest, 450
+  Ohulan-Cutash -> the Skund wolf trail: southwest, 487
+  Ohulan-Cutash -> the Grflx caves: southwest, 560
+  Ohulan-Cutash -> Monks of Cool: south, 539
+  Ohulan-Cutash -> Soyin: southeast, 205
+  Ohulan-Cutash -> the Listening Monks: east, 348
+  Ohulan-Cutash -> Listener's Valley: east, 311
+  Ohulan-Cutash -> the Giants' valley: east, 148
+  Ohulan-Cutash -> Gloomy Forest: west, 37
+  Ohulan-Cutash -> Lancre pool: southeast, 53
+  Ohulan-Cutash -> the Hunter's Camp: northeast, 29
+  Ohulan-Cutash -> the Ramtops: east, 61
+  Ohulan-Cutash -> Blackglass: southeast, 55
+  the Hunter's Camp -> Scrogden: west, 565
+  the Hunter's Camp -> Bleak Prospect: west, 503
+  the Hunter's Camp -> Hillshire: southwest, 463
+  the Hunter's Camp -> Pekan Ford: southwest, 477
+  the Hunter's Camp -> the Skund wolf trail: southwest, 514
+  the Hunter's Camp -> the Grflx caves: southwest, 588
+  the Hunter's Camp -> Monks of Cool: south, 556
+  the Hunter's Camp -> Soyin: southeast, 201
+  the Hunter's Camp -> the Listening Monks: east, 334
+  the Hunter's Camp -> Listener's Valley: east, 297
+  the Hunter's Camp -> the Giants' valley: southeast, 137
+  the Hunter's Camp -> Gloomy Forest: west, 59
+  the Hunter's Camp -> Lancre pool: south, 68
+  the Hunter's Camp -> Ohulan-Cutash: southwest, 29
+  the Hunter's Camp -> the Ramtops: southeast, 46
+  the Hunter's Camp -> Blackglass: southeast, 59
+  the Ramtops -> Bleak Prospect: west, 544
+  the Ramtops -> Hillshire: southwest, 491
+  the Ramtops -> Pekan Ford: southwest, 504
+  the Ramtops -> the Skund wolf trail: southwest, 539
+  the Ramtops -> Monks of Cool: south, 530
+  the Ramtops -> Soyin: southeast, 157
+  the Ramtops -> the Listening Monks: east, 289
+  the Ramtops -> Listener's Valley: east, 252
+  the Ramtops -> the Giants' valley: southeast, 92
+  the Ramtops -> Gloomy Forest: west, 98
+  the Ramtops -> Lancre pool: southwest, 61
+  the Ramtops -> Ohulan-Cutash: west, 61
+  the Ramtops -> the Hunter's Camp: northwest, 46
+  the Ramtops -> Blackglass: south, 36
+  Blackglass -> Scrogden: west, 589
+  Blackglass -> Bleak Prospect: west, 529
+  Blackglass -> Hillshire: southwest, 465
+  Blackglass -> Pekan Ford: southwest, 477
+  Blackglass -> the Skund wolf trail: southwest, 511
+  Blackglass -> the Grflx caves: southwest, 583
+  Blackglass -> Monks of Cool: south, 499
+  Blackglass -> Soyin: southeast, 149
+  Blackglass -> the Listening Monks: east, 298
+  Blackglass -> Listener's Valley: east, 261
+  Blackglass -> the Giants' valley: east, 98
+  Blackglass -> Gloomy Forest: west, 90
+  Blackglass -> Lancre pool: southwest, 27
+  Blackglass -> Ohulan-Cutash: northwest, 55
+  Blackglass -> the Hunter's Camp: northwest, 59
+  Blackglass -> the Ramtops: north, 36
+  the Barbarian summer camp in the Ramtops -> Soyin: west, 555
+  the Barbarian summer camp in the Ramtops -> the Listening Monks: west, 382
+  the Barbarian summer camp in the Ramtops -> Listener's Valley: west, 417
+  the Barbarian summer camp in the Ramtops -> the Giants' valley: west, 571
+  the Windswept Ruins -> Basilisk: southwest, 519
+  the Windswept Ruins -> Sandstone Rock: south, 572
+
+Map world anchors and walkability from AM:
+    1 Ankh-Morpork                         rooms  3650  walkable  3569  anchor (1174, 3731) landmark
+    2 Ankh-Morpork Assassins               rooms   167  walkable   144  anchor (1174, 3731) via map 1
+    3 Ankh-Morpork Buildings               rooms   226  walkable   165  anchor (1174, 3731) via map 1
+    4 Ankh-Morpork Cruets                  rooms    60  walkable    52  anchor (1174, 3731) via map 1
+    5 Ankh-Morpork Docks                   rooms   635  walkable   167  anchor (1174, 3731) via map 1
+    6 Ankh-Morpork Guilds                  rooms    45  walkable    42  anchor (1174, 3731) via map 1
+    7 Ankh-Morpork Isle of Gods            rooms    77  walkable    66  anchor (1174, 3731) via map 1
+    8 Shades Maze                          rooms     1  walkable     1  anchor (1174, 3731) via map 1
+    9 Temple of Small Gods                 rooms    81  walkable    81  anchor (1174, 3731) via map 1
+   10 Ankh-Morpork Temples                 rooms    66  walkable    66  anchor (1174, 3731) via map 1
+   11 Ankh-Morpork Thieves                 rooms    86  walkable    84  anchor (1174, 3731) via map 1
+   12 Unseen University                    rooms   194  walkable   187  anchor (1174, 3731) via map 1
+   13 Ankh-Morpork Warriors                rooms    19  walkable    19  anchor (1174, 3731) via map 1
+   14 Pseudopolis Watch House              rooms    77  walkable    77  anchor (1174, 3731) via map 1
+   15 Magpyr's Castle                      rooms   142  walkable     0  anchor (2054, 4452) landmark
+   16 Bois                                 rooms   102  walkable     0  anchor -
+   17 Bes Pelargic                         rooms  2538  walkable     0  anchor (3792, 1626) landmark
+   18 Bes Pelargic Buildings               rooms    65  walkable     0  anchor (3792, 1626) via map 17
+   19 Bes Pelargic Estates                 rooms   401  walkable     0  anchor (3792, 1626) via map 17
+   20 Bes Pelargic Wizards                 rooms   226  walkable     0  anchor (3792, 1626) via map 17
+   21 Brown Islands                        rooms    28  walkable     0  anchor -
+   22 Death's Domain                       rooms    33  walkable    33  anchor (1287, 3800) via map 45
+   23 Djelibeybi                           rooms   876  walkable   815  anchor (614, 3696) landmark
+   24 Djelibeybi Wizards                   rooms    55  walkable    54  anchor (614, 3696) via map 23
+   25 Ephebe                               rooms   641  walkable   633  anchor (676, 3771) landmark
+   26 Ephebe Underdocks                    rooms    98  walkable    92  anchor (676, 3771) via map 25
+   27 Genua                                rooms   807  walkable     0  anchor -
+   28 Genua Sewers                         rooms   420  walkable     0  anchor -
+   29 Grflx Caves                          rooms    92  walkable    10  anchor (1438, 3958) landmark
+   30 Hashishim Caves                      rooms    58  walkable    58  anchor (608, 3688) world-link
+   31 Klatch Region                        rooms   186  walkable   151  anchor (501, 3526) landmark
+   32 Lancre Region                        rooms    47  walkable    47  anchor (2068, 3648) via map 38
+   33 Mano Rossa                           rooms    49  walkable     0  anchor -
+   34 Monks of Cool                        rooms    93  walkable    92  anchor (2043, 4150) landmark
+   35 Netherworld                          rooms    52  walkable     0  anchor -
+   37 Pumpkin Town                         rooms    32  walkable     0  anchor -
+   38 Ramtops Regions                      rooms   983  walkable   862  anchor (2068, 3648) landmark
+   39 Sto-Lat                              rooms   466  walkable   457  anchor (1216, 3738) landmark
+   40 Academy of Artificers                rooms    47  walkable    32  anchor (1216, 3738) via map 39
+   41 Cabbage Warehouse                    rooms    67  walkable    44  anchor (1216, 3738) via map 39
+   43 Sto-Lat Sewers                       rooms   138  walkable     8  anchor (1216, 3738) via map 39
+   44 Sprite Caves                         rooms    36  walkable    36  anchor (2068, 3648) via map 38
+   45 Sto Plains Region                    rooms   405  walkable   389  anchor (1287, 3800) landmark
+   46 Uberwald Region                      rooms   314  walkable   308  anchor (2236, 4331) landmark
+   48 Klatchian Farmsteads                 rooms    35  walkable    34  anchor (622, 3690) world-link
+   49 Capture the Flag Arena               rooms    59  walkable     6  anchor (1287, 3800) via map 45
+   50 Player Killer Arena                  rooms    62  walkable    33  anchor (501, 3526) via map 31
+   51 Ankh-Morpork Post Office             rooms    30  walkable    29  anchor (1174, 3731) via map 1
+   52 Ninja Guild                          rooms    36  walkable     0  anchor (3792, 1626) via map 17
+   53 The Travelling Shop                  rooms     2  walkable     0  anchor -
+   54 Slippery Hollow                      rooms   180  walkable   166  anchor (2068, 3648) via map 38
+   55 House of Magic - Creel               rooms    13  walkable    13  anchor (2068, 3648) via map 38
+   56 Special Areas                        rooms    21  walkable     3  anchor (1123, 3710) world-link
+   57 Skund Wolf Trail                     rooms   112  walkable   112  anchor (1493, 3908) landmark
+   59 Copperhead                           rooms    38  walkable    38  anchor (2068, 3648) via map 38
+   60 The Citadel                          rooms    67  walkable    10  anchor (676, 3771) via map 25
+   61 Ankh-Morpork Fools' Guild            rooms    19  walkable    18  anchor (1174, 3731) via map 1
+   62 Thursday's Island                    rooms     8  walkable     0  anchor (3613, 96) landmark
+   63 S.S. Unsinkable                      rooms    21  walkable     0  anchor -
+   64 Passage Rooms                        rooms     7  walkable     0  anchor -
+   65 Skund Hedge Wizzards                 rooms    13  walkable     4  anchor (1287, 3800) via map 45
+   99 Whole Disc                           rooms  3159  walkable  2299  anchor -
+
+World-map room names (roads and terrain), most common:
+   1379  road
+    185  Kings road
+    165  Leggit Loop
+     91  Al Khali road
+     91  Ephebian desert
+     79  Uberwald road
+     69  Klatch Road
+     64  Ramtops road
+     62  Smarl River road
+     62  some cabbage fields
+     48  Tsort road
+     43  Vieux River road
+     42  mountain trail
+     38  Eritian Desert road
+     37  desert
+     34  Kelynek road
+     31  hilly mountain range
+     30  Djelibeybi road
+     28  grassy plain
+     27  Kinte Road
+     24  evergreen forest
+     23  some plains
+     21  Chalk road
+     19  garlic farm
+     19  lush plain
+     17  tomato farm
+     16  forest trail
+     14  evergreen forest close to a mountain range
+     13  flourishing plain
+     13  sea
+     11  West Skund Road
+     11  verdant plain
+     11  grass savanna
+     11  melon farm
+     10  East Skund Road
+     10  deciduous forest
+     10  edge of plains near a beach
+     10  moorland
+      9  Old Ohulan-Cutash Trail
+      9  east Ankh Pass road
+      9  dark forest
+      8  Bad Ass road
+      8  Mad Wolf road
+      8  edge of a desert near a savanna
+      8  plains
+      8  edge of plains near a stand of trees
+      8  evergreen forest close to a deciduous forest
+      8  swamp
+      8  Uberwald forest
+      7  Brass Neck road
+      7  Razorback road
+      7  cabbage fields
+      6  Copperhead road
+      6  deciduous forest close to a gorge
+      6  plains near some mountains
+      6  beach
+      6  Philosophers' Way
+      6  edge of a desert near a swamp
+      5  Slippery Hollow road
+      5  savanna near the edge of a desert
+
+Problems:
+  - alias 'aoa library' -> map 42 has no rooms (skipped)
+  - alias 'library' -> map 47 has no rooms (skipped)
+  - alias 'uu library' -> map 47 has no rooms (skipped)
+  - alias 'medina' -> map 58 has no rooms (skipped)
+  - map 16 (Bois) has no world anchor
+  - map 21 (Brown Islands) has no world anchor
+  - map 27 (Genua) has no world anchor
+  - map 28 (Genua Sewers) has no world anchor
+  - map 33 (Mano Rossa) has no world anchor
+  - map 35 (Netherworld) has no world anchor
+  - map 37 (Pumpkin Town) has no world anchor
+  - map 53 (The Travelling Shop) has no world anchor
+  - map 63 (S.S. Unsinkable) has no world anchor
+  - map 64 (Passage Rooms) has no world anchor

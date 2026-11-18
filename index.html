@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="A text-only map of Discworld MUD for screen reader users. Search for places and walk between rooms by typing commands." />
+    <title>Discworld Map Reader</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+  </head>
+  <body class="app">
+    <header>
+      <h1>Discworld Map Reader</h1>
+    </header>
+    <main>
+      <!-- Output first, input last: the reading order matches the screen, with the input box at the bottom. -->
+      <section id="latest" aria-label="Output"></section>
+      <form id="command-form">
+        <label for="cmd" class="visually-hidden">Input</label>
+        <!-- No autocomplete="off": it hides the suggestion list in some browsers (Firefox for Android). -->
+        <input
+          id="cmd"
+          name="cmd"
+          type="text"
+          list="cmd-recent"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="go"
+        />
+        <!-- Commands typed before, offered as suggestions: the phone stand-in for the up arrow key. -->
+        <datalist id="cmd-recent"></datalist>
+        <!-- No hidden description on the input: screen readers repeated it every time the box got focus. -->
+      </form>
+    </main>
+    <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    <noscript><p>This map needs JavaScript to run.</p></noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

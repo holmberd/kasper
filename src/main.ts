@@ -4,6 +4,7 @@ import { Engine, replyText, type Reply } from "./commands/engine";
 import { openRemoteStore } from "./db/client";
 import { CommandHistory } from "./ui/history";
 import { Output } from "./ui/output";
+import { MapView } from "./ui/map-view";
 import { loadSettings, saveSettings } from "./ui/settings";
 import { Speech } from "./ui/speech";
 
@@ -15,6 +16,12 @@ const suggestions = document.getElementById("cmd-recent") as HTMLDataListElement
 const output = new Output(
   document.getElementById("latest")!,
   document.getElementById("announcer")!,
+);
+
+const mapView = new MapView(
+  document.getElementById("map-view")!,
+  document.getElementById("map-canvas") as HTMLCanvasElement,
+  document.getElementById("map-caption")!,
 );
 
 const settings = loadSettings();
@@ -32,6 +39,7 @@ function roomHashFromUrl(): string | null {
 
 function show(reply: Reply, fromBrowserHistory = false): void {
   output.show(reply);
+  void mapView.update(engine?.gridView ?? null, settings.showMap);
   if (reply.room) {
     document.title = `${reply.room.short} – ${APP_TITLE}`;
     if (!fromBrowserHistory && roomHashFromUrl() !== reply.room.hash) {
@@ -141,9 +149,10 @@ function sayRecall(text: string): void {
   speech.speak(text);
 }
 
+// Room links and browser Back only apply to room mode, which is hidden for now (the map opens on the grid).
 window.addEventListener("popstate", () => {
   const hash = roomHashFromUrl();
-  if (!engine || !hash || engine.currentRoom?.hash === hash) return;
+  if (!engine || engine.mode !== "rooms" || !hash || engine.currentRoom?.hash === hash) return;
   const e = engine;
   busy = busy.then(async () => {
     const reply = await e.openRoomByHash(hash);
@@ -169,8 +178,8 @@ async function start(): Promise<void> {
     const e = new Engine(store, settings, { speech, saveSettings });
     await e.init();
     engine = e;
-    show(e.welcome());
-    const hash = roomHashFromUrl();
+    show(e.welcome()); // also draws the map picture, if it is on
+    const hash = e.mode === "rooms" ? roomHashFromUrl() : null;
     if (hash) {
       const reply = await e.openRoomByHash(hash);
       if (reply) show(reply, true);

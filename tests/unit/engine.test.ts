@@ -275,7 +275,7 @@ describe("help", () => {
     const help = (await t.say("help")).split("\n");
     expect(help.slice(0, 3)).toEqual([
       "Type a command and press Enter. Type repeat to hear the last answer again.",
-      "Type help and a command name for details, for example help place.",
+      "Type help and a command name for details, for example help look.",
       "Orientation:",
     ]);
     for (const gone of ["Help:", "Topics:", "Keys:"]) expect(help).not.toContain(gone);

@@ -1,0 +1,16 @@
+{
+  "_comment": "Names for seas and rivers. Sea seeds sit on open water near the label on Quow's map. River seeds are snapped to the nearest thin river line within 'radius' pixels; 'rooms' uses the mean position of map 99 rooms with that title. Rivers from the wiki (wiki-terrains.md): the Ankh, the Smarl, the Djel. The Vieux is named after the 'Vieux River road' rooms.",
+  "seas": [
+    {"name": "the Circle Sea", "x": 868, "y": 3738},
+    {"name": "the Rim Ocean", "x": 1126, "y": 2870},
+    {"name": "the Turnwise Ocean", "x": 3920, "y": 2416},
+    {"name": "the Agatean Sea", "x": 5060, "y": 2730},
+    {"name": "the Widdershins Ocean", "x": 4304, "y": 4032}
+  ],
+  "rivers": [
+    {"name": "the river Ankh", "x": 1206, "y": 3700, "radius": 12},
+    {"name": "the river Djel", "x": 600, "y": 3696, "radius": 30},
+    {"name": "the river Smarl", "rooms": "Smarl River road", "radius": 40},
+    {"name": "the river Vieux", "rooms": "Vieux River road", "radius": 40}
+  ]
+}

@@ -1,8 +1,14 @@
 /**
  * The single source of truth for every command: names, help text and examples.
- * The parser, `help`, `commands`, did-you-mean suggestions and help.html are all built from this list.
+ * The parser, `help`, did-you-mean suggestions and help.html are all built from this list.
  * Each id must have a handler in engine.ts (enforced by the type checker).
+ *
+ * The map runs in one of two modes. "grid" (the default) moves across the whole Disc in 20-mile
+ * squares. "rooms" walks Quow's rooms and searches places; it is hidden from players for now but
+ * kept, with its database, and still tested.
  */
+
+export type Mode = "grid" | "rooms";
 
 export type Category = "Searching" | "Moving" | "Looking" | "Orientation" | "Speech and settings" | "Help";
 
@@ -31,12 +37,15 @@ export interface CommandDef {
   footer?: string[];
   /** `help <command>` starts with the details, leaving out the summary, syntax and other names. */
   short?: boolean;
+  /** Only available in this mode; commands without a mode work in both. */
+  mode?: Mode;
 }
 
 export const COMMANDS = [
   // ---------------------------------------------------------------- Searching
   {
     id: "place",
+    mode: "rooms",
     names: ["place", "mm place", "minimap place", "mm", "minimap", "find", "search"],
     category: "Searching",
     syntax: "place <part of a room name> {area}",
@@ -56,6 +65,7 @@ export const COMMANDS = [
   },
   {
     id: "select",
+    mode: "rooms",
     names: [],
     category: "Searching",
     syntax: "<number>",
@@ -69,6 +79,7 @@ export const COMMANDS = [
   },
   {
     id: "more",
+    mode: "rooms",
     names: ["more", "next"],
     category: "Searching",
     syntax: "more",
@@ -79,6 +90,7 @@ export const COMMANDS = [
   },
   {
     id: "previous",
+    mode: "rooms",
     names: ["previous", "prev"],
     category: "Searching",
     syntax: "previous",
@@ -89,6 +101,7 @@ export const COMMANDS = [
   },
   {
     id: "results",
+    mode: "rooms",
     names: ["results", "list"],
     category: "Searching",
     syntax: "results",
@@ -100,6 +113,7 @@ export const COMMANDS = [
   // ---------------------------------------------------------------- Moving
   {
     id: "move",
+    mode: "rooms",
     names: [],
     category: "Moving",
     syntax: "<exit>",
@@ -117,6 +131,7 @@ export const COMMANDS = [
   },
   {
     id: "back",
+    mode: "rooms",
     names: ["back", "return"],
     category: "Moving",
     syntax: "back",
@@ -128,6 +143,7 @@ export const COMMANDS = [
   // ---------------------------------------------------------------- Looking
   {
     id: "look",
+    mode: "rooms",
     names: ["look", "l"],
     category: "Looking",
     syntax: "look",
@@ -146,6 +162,7 @@ export const COMMANDS = [
   },
   {
     id: "describe",
+    mode: "rooms",
     names: ["describe", "where", "where am i", "here"],
     category: "Looking",
     syntax: "describe",
@@ -167,6 +184,7 @@ export const COMMANDS = [
 
   {
     id: "exits",
+    mode: "rooms",
     names: ["exits"],
     category: "Looking",
     syntax: "exits",
@@ -180,6 +198,59 @@ export const COMMANDS = [
   },
 
 
+  // ---------------------------------------------------------------- Grid
+  {
+    id: "step",
+    mode: "grid",
+    names: ["north", "n", "northeast", "ne", "east", "e", "southeast", "se", "south", "s", "southwest", "sw", "west", "w", "northwest", "nw"],
+    category: "Moving",
+    syntax: "north, northeast, east, southeast, south, southwest, west or northwest, or n, ne, e, se, s, sw, w or nw",
+    summary: "Move one square across the map of the Disc.",
+    details: [
+      "The map of the Disc is divided into squares 20 miles across. You start over Ankh-Morpork.",
+      "Each move describes the new square: towns and cities with a brief description, roads and the town each leads to, rivers, terrain, then your position. Row 1 is the north edge and column 1 the west edge.",
+      "Parts of the map that have not been mapped are unknown. You can still move across them.",
+      "At the edge of the map you stay where you are, and hear which edge it is.",
+    ],
+    examples: [
+      { input: "e", reply: "Sto-Lat is here. The nearest town to Ankh-Morpork, on the Sto Plains. ... Roads: east towards a small settlement; west towards Ankh-Morpork. Terrain: mostly plains. Row 188 of 251, column 62 of 292." },
+      { input: "nw", reply: "Moves one square northwest and describes it." },
+    ],
+    seeAlso: ["survey", "world"],
+  },
+  {
+    id: "survey",
+    mode: "grid",
+    names: ["look", "l", "where", "where am i", "here"],
+    category: "Looking",
+    syntax: "look",
+    summary: "Describe the square you are on.",
+    details: [
+      "Towns and cities first, each with a brief description, then roads and the first town each leads to, then rivers and which way they flow, then terrain and water.",
+      "Then whether this is an edge of the map, and last your position: row and column, out of the total.",
+    ],
+    examples: [
+      { input: "look", reply: "Ankh-Morpork is here. The biggest city on the Disc: ... Roads: ... The river Ankh flows in from the east and out to the west. Terrain: mostly cabbage fields. Row 188 of 251, column 60 of 292." },
+    ],
+    seeAlso: ["step"],
+  },
+  {
+    id: "map",
+    mode: "grid",
+    names: ["map"],
+    category: "Looking",
+    syntax: "map on, or map off",
+    summary: "Show or hide a picture of the map around your square.",
+    details: [
+      "Map on shows Quow's map of the Disc above the answers, with the grid of squares drawn over it and your square outlined in yellow. It follows you as you move.",
+      "The picture is for sighted helpers. Everything it shows is also in the answers. It is off by default, and your choice is remembered in this browser.",
+    ],
+    examples: [
+      { input: "map on", reply: "Map on. A picture of the map around your square is shown above the answers." },
+      { input: "map off", reply: "Map off." },
+    ],
+    seeAlso: ["survey", "settings"],
+  },
   // ---------------------------------------------------------------- Orientation
   {
     id: "world",
@@ -195,10 +266,11 @@ export const COMMANDS = [
       { input: "world", reply: "A short summary, then the list of regions you can ask about." },
       { input: "overview ramtops", reply: "The Ramtops in detail." },
     ],
-    seeAlso: ["regions", "look"],
+    seeAlso: ["survey", "regions", "look"],
   },
   {
     id: "regions",
+    mode: "rooms",
     names: ["regions", "maps"],
     category: "Orientation",
     syntax: "regions",
@@ -209,6 +281,7 @@ export const COMMANDS = [
   },
   {
     id: "direction",
+    mode: "rooms",
     names: ["direction", "dir", "towards", "how far", "howfar", "distance", "way to"],
     category: "Orientation",
     syntax: "direction <result number or place name>",
@@ -271,6 +344,7 @@ export const COMMANDS = [
   },
   {
     id: "pagesize",
+    mode: "rooms",
     names: ["page size", "pagesize"],
     category: "Speech and settings",
     syntax: "page size <1 to 50>",
@@ -305,7 +379,7 @@ export const COMMANDS = [
     summary: "Hear all current settings.",
     details: ["Settings are remembered in this browser."],
     examples: [{ input: "settings", reply: "Built-in voice on. Voice rate 1. Voice default. Page size 30. Echo off." }],
-    seeAlso: ["voice", "pagesize", "echo"],
+    seeAlso: ["voice", "pagesize", "echo", "map"],
     priority: true,
   },
   // ---------------------------------------------------------------- Help
@@ -323,7 +397,7 @@ export const COMMANDS = [
       { input: "help", reply: "How to use the map, then every command, by group." },
       { input: "help place", reply: "Everything about the place command." },
     ],
-    seeAlso: ["look", "direction"],
+    seeAlso: ["survey", "step", "look", "direction"],
     priority: true,
   },
 ] as const satisfies readonly CommandDef[];
@@ -334,8 +408,13 @@ export function commandById(id: string): CommandDef | undefined {
   return (COMMANDS as readonly CommandDef[]).find((c) => c.id === id);
 }
 
+/** The commands a player can use in this mode. */
+export function commandsFor(mode: Mode): readonly CommandDef[] {
+  return (COMMANDS as readonly CommandDef[]).filter((c) => !c.mode || c.mode === mode);
+}
+
 /** Find the command a help request refers to: by name, alias or id ("help mm place", "help find"). */
-export function findCommandForHelp(text: string): CommandDef | undefined {
+export function findCommandForHelp(text: string, mode: Mode = "rooms"): CommandDef | undefined {
   const t = text.trim().toLowerCase();
-  return (COMMANDS as readonly CommandDef[]).find((c) => c.id === t || c.names.includes(t));
+  return commandsFor(mode).find((c) => c.id === t || c.names.includes(t));
 }

@@ -14,6 +14,11 @@
     </header>
     <main>
       <!-- Output first, input last: the reading order matches the screen, with the input box at the bottom. -->
+      <!-- The map picture (`map on`), for sighted helpers; hidden by default and never focusable. -->
+      <figure id="map-view" hidden>
+        <canvas id="map-canvas" role="img" aria-label="Map picture"></canvas>
+        <figcaption id="map-caption"></figcaption>
+      </figure>
       <section id="latest" aria-label="Output"></section>
       <form id="command-form">
         <label for="cmd" class="visually-hidden">Input</label>

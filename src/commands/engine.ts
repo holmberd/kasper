@@ -6,18 +6,21 @@ import { GENERAL_HELP, HELP_PAGE_NOTE } from "../content/help-topics";
 import { OVERVIEW_SECTIONS, WORLD_MORE, WORLD_SUMMARY, findSection } from "../content/overview";
 import type { AsyncStore } from "../data/store";
 import { WORLD_MAP } from "../data/store";
-import type { Anchor, Exit, Landmark, MapInfo, MapPart, NearbyRoom, PathStep, Room, SearchHit } from "../data/types";
+import type {
+  Anchor, Exit, GridInfo, Landmark, MapInfo, MapPart, NearbyRoom, PathStep, Room, SearchHit,
+} from "../data/types";
 import {
   compass, headingForPath, summarisePath, worldDistanceWords,
 } from "../describe/bearing";
 import { COMPASS_WORDS, capitalise, expandExit, joinAnd, plural } from "../describe/directions";
+import { GRID_STEPS, blockedLine, cellLines, gridDirection, positionLine } from "../describe/grid";
 import { mapPosition } from "../describe/location";
 import { roomBlock, typeLine } from "../describe/room";
 import {
   exitOptions, matchExit, normalize, parse, readNumber, type ExitOption,
 } from "./parser";
 import {
-  CATEGORIES, COMMANDS, commandById, findCommandForHelp, type CommandDef, type CommandId,
+  CATEGORIES, commandById, commandsFor, findCommandForHelp, type CommandDef, type CommandId, type Mode,
 } from "./registry";
 
 export type Block = { kind: "p"; text: string } | { kind: "list"; items: string[] };
@@ -38,10 +41,14 @@ export interface Settings {
   pageSize: number;
   /** Start each answer with "You typed: ...", so people who dictate hear what was recognised. */
   echo: boolean;
+  /** Show the picture of the map around the current grid square (`map on`). */
+  showMap: boolean;
   voice: { enabled: boolean; rate: number; name: string | null };
 }
 
-export const DEFAULT_SETTINGS: Settings = { pageSize: 30, echo: false, voice: { enabled: true, rate: 1, name: null } };
+export const DEFAULT_SETTINGS: Settings = {
+  pageSize: 30, echo: false, showMap: false, voice: { enabled: true, rate: 1, name: null },
+};
 
 export interface SpeechControl {
   available(): boolean;
@@ -55,6 +62,11 @@ export interface SpeechControl {
 export interface EngineHooks {
   speech: SpeechControl;
   saveSettings(settings: Settings): void;
+}
+
+export interface EngineOptions {
+  /** "grid" (default): move across the whole-Disc map in squares. "rooms": walk Quow's rooms (hidden for now). */
+  mode?: Mode;
 }
 
 interface Results {
@@ -78,21 +90,40 @@ export class Engine {
   private parts: MapPart[] = [];
   private landmarks: Landmark[] = [];
   private anchors = new Map<number, Anchor>();
+  readonly mode: Mode;
+  private grid: GridInfo | null = null;
+  /** Current grid square (columns and rows count from 1). */
+  private cell = { col: 1, row: 1 };
 
   constructor(
     private readonly store: AsyncStore,
     readonly settings: Settings,
     private readonly hooks: EngineHooks,
-  ) {}
+    options: EngineOptions = {},
+  ) {
+    this.mode = options.mode ?? "grid";
+  }
 
   async init(): Promise<void> {
-    const [maps, parts, landmarks, anchors] = await Promise.all([
-      this.store.maps(), this.store.mapParts(), this.store.landmarks(), this.store.anchors(),
+    const [maps, parts, landmarks, anchors, grid] = await Promise.all([
+      this.store.maps(), this.store.mapParts(), this.store.landmarks(), this.store.anchors(), this.store.gridInfo(),
     ]);
     this.maps = new Map(maps.map((m) => [m.mapId, m]));
     this.parts = parts;
     this.landmarks = landmarks;
     this.anchors = new Map(anchors.map((a) => [a.mapId, a]));
+    this.grid = grid;
+    if (grid) this.cell = { col: grid.startCol, row: grid.startRow };
+  }
+
+  /** The current grid square, for tests and the page. */
+  get gridCell(): { col: number; row: number } {
+    return { ...this.cell };
+  }
+
+  /** What the map picture needs: the grid's size and origin, and the current square. Null without a grid. */
+  get gridView(): { info: GridInfo; col: number; row: number } | null {
+    return this.grid && this.mode === "grid" ? { info: this.grid, ...this.cell } : null;
   }
 
   get currentRoom(): Room | null {
@@ -100,6 +131,10 @@ export class Engine {
   }
 
   welcome(): Reply {
+    const start =
+      this.mode === "grid"
+        ? "Type help for commands, world for an overview of the Disc, or a direction such as north to move across the map, starting over Ankh-Morpork."
+        : "Type help for commands, world for an overview of the Disc, or place followed by a name to find somewhere, for example: place drum.";
     return this.reply("Welcome", [
       p("Welcome, this is a text map of Discworld MUD."),
       p(
@@ -108,7 +143,7 @@ export class Engine {
           : "The built-in voice is off. Enable it by typing voice on. Type help voice for more voice commands.",
       ),
       p("Type a command and press Enter. Type repeat to hear the last answer again."),
-      p("Type help for commands, world for an overview of the Disc, or place followed by a name to find somewhere, for example: place drum."),
+      p(start),
     ]);
   }
 
@@ -134,7 +169,7 @@ export class Engine {
 
   private async dispatch(input: string): Promise<Reply> {
     const heading = normalize(input) || input.trim();
-    const parsed = parse(input, this.options);
+    const parsed = parse(input, this.options, this.mode);
     switch (parsed.type) {
       case "empty":
         return this.reply("", [p("Type a command, or help to learn how this works.")]);
@@ -166,6 +201,9 @@ export class Engine {
     move: (a, h) => this.exitOrResult(a, h),
     back: (_a, h) => this.back(h),
     look: (_a, h) => this.look(h),
+    step: (_a, h) => this.step(h),
+    survey: (_a, h) => this.survey(h),
+    map: (a, h) => this.mapPicture(a, h),
     describe: (_a, h) => this.describe(h),
     exits: (_a, h) => this.listExits(h),
     direction: (a, h) => this.direction(a, h),
@@ -368,6 +406,52 @@ export class Engine {
       if (room) return this.goTo(room, heading, [], [], false);
     }
     return this.reply(heading, [p("There is nowhere to go back to yet.")]);
+  }
+
+  // ------------------------------------------------------------------ grid
+
+  private noGrid(heading: string): Reply {
+    return this.reply(heading, [p("The map of the Disc is not available. Reload the page to try again.")]);
+  }
+
+  /** Describe the current grid square. */
+  private async survey(heading: string): Promise<Reply> {
+    const g = this.grid;
+    if (!g) return this.noGrid(heading);
+    const { col, row } = this.cell;
+    return this.reply(heading, cellLines(await this.store.gridCell(col, row), col, row, g).map(p));
+  }
+
+  /** Move one square; the direction is the word typed ("n", "northeast"). */
+  private async step(heading: string): Promise<Reply> {
+    const g = this.grid;
+    if (!g) return this.noGrid(heading);
+    const dir = gridDirection(heading.split(" ")[0]);
+    if (!dir) return this.reply(heading, [p("Type a direction, such as north or ne.")]);
+    const [dc, dr] = GRID_STEPS[dir];
+    const col = this.cell.col + dc;
+    const row = this.cell.row + dr;
+    if (col < 1 || col > g.cols || row < 1 || row > g.rows) {
+      const { col: c, row: r } = this.cell;
+      return this.reply(heading, [p(blockedLine(dir, c, r, g)), p(positionLine(c, r, g))]);
+    }
+    this.cell = { col, row };
+    return this.survey(heading);
+  }
+
+  /** map on / map off: the picture for sighted helpers (drawn by the page, src/ui/map-view.ts). */
+  private mapPicture(args: string, heading: string): Reply {
+    const a = args.trim();
+    if (a === "on" || a === "off") {
+      this.settings.showMap = a === "on";
+      this.hooks.saveSettings(this.settings);
+      return this.reply(heading, [
+        p(a === "on" ? "Map on. A picture of the map around your square is shown above the answers." : "Map off."),
+      ]);
+    }
+    return this.reply(heading, [
+      p(this.settings.showMap ? "The map picture is on. Type map off to hide it." : "The map picture is off. Type map on to show it."),
+    ]);
   }
 
   // ------------------------------------------------------------------ looking
@@ -687,7 +771,7 @@ export class Engine {
   private showSettings(heading: string): Reply {
     const v = this.settings.voice;
     return this.reply(heading, [
-      p(`Built-in voice ${v.enabled ? "on" : "off"}. Voice rate ${v.rate}. Voice ${v.name ?? "default"}. Page size ${this.settings.pageSize}. Echo ${this.settings.echo ? "on" : "off"}.`),
+      p(`Built-in voice ${v.enabled ? "on" : "off"}. Voice rate ${v.rate}. Voice ${v.name ?? "default"}.${this.mode === "rooms" ? ` Page size ${this.settings.pageSize}.` : ""} Echo ${this.settings.echo ? "on" : "off"}.${this.mode === "grid" ? ` Map ${this.settings.showMap ? "on" : "off"}.` : ""}`),
     ]);
   }
 
@@ -696,6 +780,7 @@ export class Engine {
   private commandLabel(def: CommandDef): string {
     if (def.id === "select") return "a number";
     if (def.id === "move") return "an exit name";
+    if (def.id === "step") return "a direction";
     return def.names[0];
   }
 
@@ -708,11 +793,15 @@ export class Engine {
         p(HELP_PAGE_NOTE),
       ]);
     }
-    let def = findCommandForHelp(a);
-    if (!def && (COMPASS_WORDS.has(a) || /^(exit|exits names?|numbers?|result numbers?)$/.test(a))) {
-      def = commandById(/^num|^res/.test(a) ? "select" : "move");
+    let def = findCommandForHelp(a, this.mode);
+    if (this.mode === "grid") {
+      if (!def && /^(directions?|moving|move|compass|map|grid|squares?)$/.test(a)) def = commandById("step");
+    } else {
+      if (!def && (COMPASS_WORDS.has(a) || /^(exit|exits names?|numbers?|result numbers?)$/.test(a))) {
+        def = commandById(/^num|^res/.test(a) ? "select" : "move");
+      }
+      if (!def && this.options.some((o) => o.expanded === a || o.raw === a)) def = commandById("move");
     }
-    if (!def && this.options.some((o) => o.expanded === a || o.raw === a)) def = commandById("move");
     if (!def) return this.reply(heading, [p(`There is no help for ${a}. Type help for the list of commands.`)]);
     return this.reply(heading, this.commandHelp(def));
   }
@@ -721,15 +810,14 @@ export class Engine {
     const blocks: Block[] = def.short ? [] : [p(`${capitalise(this.commandLabel(def))}: ${def.summary}`), p(`Type: ${def.syntax}.`)];
     blocks.push(...def.details.map(p));
     const others = def.names.slice(1);
-    if (others.length && !def.short) blocks.push(p(`Other ways to type it: ${joinAnd(others)}.`));
+    // The directions' syntax already lists every way to type them.
+    if (others.length && !def.short && def.id !== "step") blocks.push(p(`Other ways to type it: ${joinAnd(others)}.`));
     blocks.push(list(def.examples.map((e) => `For example, ${e.input}: ${e.reply}`)));
-    if (def.seeAlso.length) {
-      const names = def.seeAlso
-        .map((id) => commandById(id))
-        .filter((d): d is CommandDef => !!d)
-        .map((d) => `help ${d.id === "select" ? "numbers" : d.id === "move" ? "north" : d.names[0]}`);
-      blocks.push(p(`See also: ${joinAnd(names)}.`));
-    }
+    const names = def.seeAlso
+      .map((id) => commandById(id))
+      .filter((d): d is CommandDef => !!d && (!d.mode || d.mode === this.mode))
+      .map((d) => `help ${d.id === "select" ? "numbers" : d.id === "move" || d.id === "step" ? "north" : d.names[0]}`);
+    if (names.length) blocks.push(p(`See also: ${joinAnd(names)}.`));
     if (def.footer) blocks.push(...def.footer.map(p));
     return blocks;
   }
@@ -739,7 +827,8 @@ export class Engine {
     const blocks: Block[] = [];
     // Help itself is left out: you are already in it.
     for (const cat of CATEGORIES.filter((c) => c !== "Help")) {
-      const defs = (COMMANDS as readonly CommandDef[]).filter((c) => c.category === cat);
+      const defs = commandsFor(this.mode).filter((c) => c.category === cat);
+      if (!defs.length) continue;
       blocks.push(p(`${cat}:`));
       blocks.push(list(defs.map((d) => `${this.commandLabel(d)}: ${d.summary}`)));
     }

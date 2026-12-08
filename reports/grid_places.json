@@ -1,0 +1,692 @@
+[
+ {
+  "name": "Thursday's Island",
+  "x": 3549.0,
+  "y": 97.0,
+  "town": true
+ },
+ {
+  "name": "Bes Pelargic",
+  "x": 3734.4,
+  "y": 1633.8,
+  "town": true
+ },
+ {
+  "name": "J'nub Avr",
+  "x": 136.0,
+  "y": 2852.0,
+  "town": true
+ },
+ {
+  "name": "the Windswept Ruins",
+  "x": 430.0,
+  "y": 2929.0,
+  "town": true
+ },
+ {
+  "name": "Hayl",
+  "x": 801.0,
+  "y": 2964.0,
+  "town": true
+ },
+ {
+  "name": "Al-Ybi",
+  "x": 623.1,
+  "y": 2985.0,
+  "town": true
+ },
+ {
+  "name": "Lat-Bibh-Sin-Khin",
+  "x": 215.0,
+  "y": 3134.0,
+  "town": true
+ },
+ {
+  "name": "Eritor",
+  "x": 780.0,
+  "y": 3200.0,
+  "town": true
+ },
+ {
+  "name": "Shish Kbab",
+  "x": 398.5,
+  "y": 3235.5,
+  "town": true
+ },
+ {
+  "name": "Basilisk",
+  "x": 98.0,
+  "y": 3290.0,
+  "town": true
+ },
+ {
+  "name": "Kelynek",
+  "x": 1583.0,
+  "y": 3390.0,
+  "town": true
+ },
+ {
+  "name": "Pseudopolis",
+  "x": 1494.5,
+  "y": 3394.5,
+  "town": true
+ },
+ {
+  "name": "Pine Dressers",
+  "x": 2353.0,
+  "y": 3398.0,
+  "town": true
+ },
+ {
+  "name": "Chyangwens",
+  "x": 1577.0,
+  "y": 3407.0,
+  "town": true
+ },
+ {
+  "name": "Quirm",
+  "x": 1404.5,
+  "y": 3416.5,
+  "town": true
+ },
+ {
+  "name": "Sea Grass",
+  "x": 1564.0,
+  "y": 3422.0,
+  "town": true
+ },
+ {
+  "name": "the ruins near Al Khali",
+  "x": 762.0,
+  "y": 3483.0,
+  "town": true
+ },
+ {
+  "name": "the Monolith",
+  "x": 740.5,
+  "y": 3512.0,
+  "town": true
+ },
+ {
+  "name": "Oolskunrahod",
+  "x": 2548.0,
+  "y": 3532.0,
+  "town": true
+ },
+ {
+  "name": "the Barbarian summer camp in the Ramtops",
+  "x": 2569.0,
+  "y": 3553.0,
+  "town": true
+ },
+ {
+  "name": "Kintessa",
+  "x": 961.0,
+  "y": 3557.0,
+  "town": true
+ },
+ {
+  "name": "Tsort",
+  "x": 510.0,
+  "y": 3569.0,
+  "town": true
+ },
+ {
+  "name": "Huge Rock",
+  "x": 300.0,
+  "y": 3573.0,
+  "town": true
+ },
+ {
+  "name": "Al Khali",
+  "x": 684.3,
+  "y": 3576.2,
+  "town": true
+ },
+ {
+  "name": "Al'Znufir",
+  "x": 49.0,
+  "y": 3595.0,
+  "town": true
+ },
+ {
+  "name": "Lancre",
+  "x": 1942.0,
+  "y": 3613.3,
+  "town": true
+ },
+ {
+  "name": "the Hunter's Camp",
+  "x": 1911.0,
+  "y": 3610.0,
+  "town": true
+ },
+ {
+  "name": "Lancre",
+  "x": 1931.6,
+  "y": 3633.4,
+  "town": true
+ },
+ {
+  "name": "Lancre",
+  "x": 1960.0,
+  "y": 3619.0,
+  "town": true
+ },
+ {
+  "name": "Holywood",
+  "x": 1088.0,
+  "y": 3621.0,
+  "town": true
+ },
+ {
+  "name": "the Klatchian Foreign Legion",
+  "x": 564.0,
+  "y": 3624.0,
+  "town": true
+ },
+ {
+  "name": "Ohulan-Cutash",
+  "x": 1893.0,
+  "y": 3627.8,
+  "town": true
+ },
+ {
+  "name": "the Player Killer arena",
+  "x": 534.0,
+  "y": 3632.0,
+  "town": true
+ },
+ {
+  "name": "Gloomy Forest",
+  "x": 1850.0,
+  "y": 3636.7,
+  "town": true
+ },
+ {
+  "name": "Lancre",
+  "x": 1954.0,
+  "y": 3636.5,
+  "town": true
+ },
+ {
+  "name": "Rham Nitz",
+  "x": 1561.5,
+  "y": 3637.5,
+  "town": true
+ },
+ {
+  "name": "Lancre",
+  "x": 1957.0,
+  "y": 3651.0,
+  "town": true
+ },
+ {
+  "name": "the Giants' valley",
+  "x": 2022.8,
+  "y": 3660.0,
+  "town": true
+ },
+ {
+  "name": "Bleak Prospect",
+  "x": 1418.0,
+  "y": 3661.0,
+  "town": true
+ },
+ {
+  "name": "Blackglass",
+  "x": 1940.0,
+  "y": 3661.0,
+  "town": true
+ },
+ {
+  "name": "Nut-Bibh-Khin",
+  "x": 681.0,
+  "y": 3671.0,
+  "town": true
+ },
+ {
+  "name": "Lancre pool",
+  "x": 1929.0,
+  "y": 3674.0,
+  "town": true
+ },
+ {
+  "name": "the Giants' valley",
+  "x": 2027.0,
+  "y": 3676.0,
+  "town": true
+ },
+ {
+  "name": "Sto Kerrig",
+  "x": 1223.5,
+  "y": 3677.8,
+  "town": true
+ },
+ {
+  "name": "Djelibeybi",
+  "x": 633.7,
+  "y": 3689.3,
+  "town": true
+ },
+ {
+  "name": "the Trading Post",
+  "x": 563.0,
+  "y": 3680.0,
+  "town": true
+ },
+ {
+  "name": "Listener's Valley",
+  "x": 2201.0,
+  "y": 3681.0,
+  "town": true
+ },
+ {
+  "name": "Ur",
+  "x": 478.0,
+  "y": 3682.0,
+  "town": true
+ },
+ {
+  "name": "Lith-Phin",
+  "x": 680.0,
+  "y": 3682.0,
+  "town": true
+ },
+ {
+  "name": "the Listening Monks",
+  "x": 2215.0,
+  "y": 3682.0,
+  "town": true
+ },
+ {
+  "name": "Scrogden",
+  "x": 1374.0,
+  "y": 3687.0,
+  "town": true
+ },
+ {
+  "name": "Djelibeybi",
+  "x": 608.0,
+  "y": 3689.0,
+  "town": true
+ },
+ {
+  "name": "El Harib",
+  "x": 316.0,
+  "y": 3706.0,
+  "town": true
+ },
+ {
+  "name": "Beach Hut",
+  "x": 1123.0,
+  "y": 3711.0,
+  "town": true
+ },
+ {
+  "name": "Dinky",
+  "x": 1312.0,
+  "y": 3727.0,
+  "town": true
+ },
+ {
+  "name": "Soyin",
+  "x": 2084.0,
+  "y": 3729.0,
+  "town": true
+ },
+ {
+  "name": "Mat-Khin-Tip",
+  "x": 673.0,
+  "y": 3730.0,
+  "town": true
+ },
+ {
+  "name": "Ankh-Morpork",
+  "x": 1174.4,
+  "y": 3734.6,
+  "town": true
+ },
+ {
+  "name": "Sto-Lat",
+  "x": 1244.5,
+  "y": 3732.5,
+  "town": true
+ },
+ {
+  "name": "Sto-Lat",
+  "x": 1215.5,
+  "y": 3733.5,
+  "town": true
+ },
+ {
+  "name": "Sheepridge",
+  "x": 1302.0,
+  "y": 3743.0,
+  "town": true
+ },
+ {
+  "name": "Ephebe",
+  "x": 688.0,
+  "y": 3747.0,
+  "town": true
+ },
+ {
+  "name": "Ephebe",
+  "x": 658.9,
+  "y": 3768.6,
+  "town": true
+ },
+ {
+  "name": "Death's Domain",
+  "x": 1129.0,
+  "y": 3829.0,
+  "town": true
+ },
+ {
+  "name": "Chirm",
+  "x": 1045.0,
+  "y": 3832.0,
+  "town": true
+ },
+ {
+  "name": "Hillshire",
+  "x": 1541.0,
+  "y": 3847.0,
+  "town": true
+ },
+ {
+  "name": "Il Drim",
+  "x": 703.0,
+  "y": 3850.0,
+  "town": true
+ },
+ {
+  "name": "Nowhere",
+  "x": 1153.0,
+  "y": 3852.0,
+  "town": true
+ },
+ {
+  "name": "Pekan Ford",
+  "x": 1491.8,
+  "y": 3858.0,
+  "town": true
+ },
+ {
+  "name": "Pekan Ford",
+  "x": 1508.0,
+  "y": 3873.0,
+  "town": true
+ },
+ {
+  "name": "Kom",
+  "x": 716.0,
+  "y": 3885.0,
+  "town": true
+ },
+ {
+  "name": "the Skund wolf trail",
+  "x": 1465.0,
+  "y": 3914.0,
+  "town": true
+ },
+ {
+  "name": "Tulip",
+  "x": 1003.0,
+  "y": 3921.0,
+  "town": true
+ },
+ {
+  "name": "Heliodelphilodelphiboschromenos",
+  "x": 559.0,
+  "y": 3927.0,
+  "town": true
+ },
+ {
+  "name": "the Capture the Flag arena",
+  "x": 1034.0,
+  "y": 3934.5,
+  "town": true
+ },
+ {
+  "name": "the Grflx caves",
+  "x": 1449.3,
+  "y": 3957.7,
+  "town": true
+ },
+ {
+  "name": "Smarl",
+  "x": 925.0,
+  "y": 3960.0,
+  "town": true
+ },
+ {
+  "name": "Zelah",
+  "x": 843.0,
+  "y": 3966.0,
+  "town": true
+ },
+ {
+  "name": "Calh-Nhad",
+  "x": 159.0,
+  "y": 3983.0,
+  "town": true
+ },
+ {
+  "name": "the Grflx hut",
+  "x": 1423.0,
+  "y": 4009.0,
+  "town": true
+ },
+ {
+  "name": "Jetifjord",
+  "x": 3257.0,
+  "y": 4038.0,
+  "town": true
+ },
+ {
+  "name": "Kynance",
+  "x": 878.0,
+  "y": 4114.0,
+  "town": true
+ },
+ {
+  "name": "Liph-Loph",
+  "x": 31.0,
+  "y": 4117.0,
+  "town": true
+ },
+ {
+  "name": "Monks of Cool",
+  "x": 2012.0,
+  "y": 4145.0,
+  "town": true
+ },
+ {
+  "name": "Helfjord",
+  "x": 3162.0,
+  "y": 4171.0,
+  "town": true
+ },
+ {
+  "name": null,
+  "x": 799.0,
+  "y": 4195.0,
+  "town": true
+ },
+ {
+  "name": "Istanzia",
+  "x": 735.0,
+  "y": 4196.0,
+  "town": true
+ },
+ {
+  "name": "Lostwithiel",
+  "x": 890.0,
+  "y": 4230.0,
+  "town": true
+ },
+ {
+  "name": "Goverek",
+  "x": 967.0,
+  "y": 4314.0,
+  "town": true
+ },
+ {
+  "name": "Erewhemos",
+  "x": 650.0,
+  "y": 4401.0,
+  "town": true
+ },
+ {
+  "name": "Erewhon",
+  "x": 646.0,
+  "y": 4424.0,
+  "town": true
+ },
+ {
+  "name": "Chyandour",
+  "x": 1037.0,
+  "y": 4424.0,
+  "town": true
+ },
+ {
+  "name": "Lip-Sot-Fin",
+  "x": 689.0,
+  "y": 4440.0,
+  "town": true
+ },
+ {
+  "name": "Escrow",
+  "x": 2026.5,
+  "y": 4468.0,
+  "town": true
+ },
+ {
+  "name": "Escrow",
+  "x": 2013.0,
+  "y": 4466.0,
+  "town": true
+ },
+ {
+  "name": "Escrow",
+  "x": 2047.0,
+  "y": 4478.0,
+  "town": true
+ },
+ {
+  "name": "Vortexfjord",
+  "x": 3146.0,
+  "y": 4492.0,
+  "town": true
+ },
+ {
+  "name": "Bonk",
+  "x": 2052.5,
+  "y": 4505.5,
+  "town": true
+ },
+ {
+  "name": "Nut-Nit-Pran",
+  "x": 106.0,
+  "y": 4561.0,
+  "town": true
+ },
+ {
+  "name": "Wanobe",
+  "x": 34.0,
+  "y": 4604.0,
+  "town": true
+ },
+ {
+  "name": null,
+  "x": 1714.0,
+  "y": 4611.0,
+  "town": true
+ },
+ {
+  "name": "Bluntz",
+  "x": 1701.0,
+  "y": 4634.0,
+  "town": true
+ },
+ {
+  "name": "Lat-Prin-Whit",
+  "x": 131.0,
+  "y": 4639.0,
+  "town": true
+ },
+ {
+  "name": "Lam-Lat",
+  "x": 205.0,
+  "y": 4651.0,
+  "town": true
+ },
+ {
+  "name": "Nothingfjord",
+  "x": 3279.0,
+  "y": 4657.0,
+  "town": true
+ },
+ {
+  "name": "Slartifjord",
+  "x": 3104.0,
+  "y": 4660.0,
+  "town": true
+ },
+ {
+  "name": "Than-Lip-Rhab",
+  "x": 155.0,
+  "y": 4676.0,
+  "town": true
+ },
+ {
+  "name": "the Barbarian winter camp near Escrow",
+  "x": 2962.5,
+  "y": 4699.0,
+  "town": true
+ },
+ {
+  "name": "Plun",
+  "x": 1644.0,
+  "y": 4726.0,
+  "town": true
+ },
+ {
+  "name": "Coaching Inn",
+  "x": 2376.0,
+  "y": 4836.0,
+  "town": true
+ },
+ {
+  "name": null,
+  "x": 3128.0,
+  "y": 4890.0,
+  "town": true
+ },
+ {
+  "name": "Sandstone Rock",
+  "x": 280.0,
+  "y": 3466.0,
+  "town": false
+ },
+ {
+  "name": "the Oasis",
+  "x": 496.5,
+  "y": 3767.5,
+  "town": false
+ },
+ {
+  "name": "Dave's tree",
+  "x": 1999.5,
+  "y": 4494.0,
+  "town": false
+ },
+ {
+  "name": "Magpyr's Castle",
+  "x": 2054.5,
+  "y": 4451.5,
+  "town": false
+ }
+]

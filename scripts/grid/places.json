@@ -1,0 +1,275 @@
+{
+  "_comment": "Names for red town markers that have no Quow hot zone, given by the project owner from Quow's map labels (scripts/mark_settlements.py labels S1-S57; three are left unnamed: S24, S46 and S57). A marker takes the nearest entry within 'radius' pixels (default 6). Hot zones from QuowMinimap.xml are used first.",
+  "places": [
+    {
+      "name": "J'nub Avr",
+      "x": 136,
+      "y": 2852
+    },
+    {
+      "name": "Al-Ybi",
+      "x": 623,
+      "y": 2985
+    },
+    {
+      "name": "Hayl",
+      "x": 801,
+      "y": 2964
+    },
+    {
+      "name": "Lat-Bibh-Sin-Khin",
+      "x": 215,
+      "y": 3134
+    },
+    {
+      "name": "Shish Kbab",
+      "x": 398,
+      "y": 3236
+    },
+    {
+      "name": "Eritor",
+      "x": 780,
+      "y": 3200
+    },
+    {
+      "name": "Al'Znufir",
+      "x": 49,
+      "y": 3595
+    },
+    {
+      "name": "Tsort",
+      "x": 510,
+      "y": 3569
+    },
+    {
+      "name": "Al Khali",
+      "x": 684,
+      "y": 3576
+    },
+    {
+      "name": "Kintessa",
+      "x": 961,
+      "y": 3557
+    },
+    {
+      "name": "Ur",
+      "x": 478,
+      "y": 3682
+    },
+    {
+      "name": "Lith-Phin",
+      "x": 680,
+      "y": 3682
+    },
+    {
+      "name": "Nut-Bibh-Khin",
+      "x": 681,
+      "y": 3671
+    },
+    {
+      "name": "El Harib",
+      "x": 316,
+      "y": 3706
+    },
+    {
+      "name": "Mat-Khin-Tip",
+      "x": 673,
+      "y": 3730
+    },
+    {
+      "name": "Kom",
+      "x": 716,
+      "y": 3885
+    },
+    {
+      "name": "Chirm",
+      "x": 1045,
+      "y": 3832
+    },
+    {
+      "name": "Heliodelphilodelphiboschromenos",
+      "x": 559,
+      "y": 3927
+    },
+    {
+      "name": "Zelah",
+      "x": 843,
+      "y": 3966
+    },
+    {
+      "name": "Smarl",
+      "x": 925,
+      "y": 3960
+    },
+    {
+      "name": "Tulip",
+      "x": 1003,
+      "y": 3921
+    },
+    {
+      "name": "Liph-Loph",
+      "x": 31,
+      "y": 4117
+    },
+    {
+      "name": "Istanzia",
+      "x": 735,
+      "y": 4196
+    },
+    {
+      "name": "Kynance",
+      "x": 878,
+      "y": 4114
+    },
+    {
+      "name": "Lostwithiel",
+      "x": 890,
+      "y": 4230
+    },
+    {
+      "name": "Goverek",
+      "x": 967,
+      "y": 4314
+    },
+    {
+      "name": "Erewhon",
+      "x": 646,
+      "y": 4424
+    },
+    {
+      "name": "Erewhemos",
+      "x": 650,
+      "y": 4401
+    },
+    {
+      "name": "Lip-Sot-Fin",
+      "x": 689,
+      "y": 4440
+    },
+    {
+      "name": "Chyandour",
+      "x": 1037,
+      "y": 4424
+    },
+    {
+      "name": "Nut-Nit-Pran",
+      "x": 106,
+      "y": 4561
+    },
+    {
+      "name": "Wanobe",
+      "x": 34,
+      "y": 4604
+    },
+    {
+      "name": "Lat-Prin-Whit",
+      "x": 131,
+      "y": 4639
+    },
+    {
+      "name": "Than-Lip-Rhab",
+      "x": 155,
+      "y": 4676
+    },
+    {
+      "name": "Lam-Lat",
+      "x": 205,
+      "y": 4651
+    },
+    {
+      "name": "Pseudopolis",
+      "x": 1494,
+      "y": 3394
+    },
+    {
+      "name": "Kelynek",
+      "x": 1583,
+      "y": 3390
+    },
+    {
+      "name": "Quirm",
+      "x": 1404,
+      "y": 3416
+    },
+    {
+      "name": "Sea Grass",
+      "x": 1564,
+      "y": 3422
+    },
+    {
+      "name": "Chyangwens",
+      "x": 1577,
+      "y": 3407
+    },
+    {
+      "name": "Sto Kerrig",
+      "x": 1224,
+      "y": 3678
+    },
+    {
+      "name": "Rham Nitz",
+      "x": 1562,
+      "y": 3638
+    },
+    {
+      "name": "Beach Hut",
+      "x": 1123,
+      "y": 3711
+    },
+    {
+      "name": "Bluntz",
+      "x": 1701,
+      "y": 4634
+    },
+    {
+      "name": "Plun",
+      "x": 1644,
+      "y": 4726
+    },
+    {
+      "name": "Pine Dressers",
+      "x": 2353,
+      "y": 3398
+    },
+    {
+      "name": "Oolskunrahod",
+      "x": 2548,
+      "y": 3532
+    },
+    {
+      "name": "Bonk",
+      "x": 2052,
+      "y": 4506
+    },
+    {
+      "name": "Coaching Inn",
+      "x": 2376,
+      "y": 4836
+    },
+    {
+      "name": "Jetifjord",
+      "x": 3257,
+      "y": 4038
+    },
+    {
+      "name": "Helfjord",
+      "x": 3162,
+      "y": 4171
+    },
+    {
+      "name": "Vortexfjord",
+      "x": 3146,
+      "y": 4492
+    },
+    {
+      "name": "Slartifjord",
+      "x": 3104,
+      "y": 4660
+    },
+    {
+      "name": "Nothingfjord",
+      "x": 3279,
+      "y": 4657
+    }
+  ]
+}

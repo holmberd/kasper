@@ -1,0 +1,57 @@
+{
+  "_comment": "Wiki terrain names (wiki-terrains.md) for map colours that mean different terrain in different regions. Each candidate lists the region ids or groups (regions.json) the wiki says it occurs in. A pixel takes the one candidate whose regions include its region; with none or several it keeps the legend's default name and is counted in reports/grid.txt under 'uncertain'.",
+  "a0a0a0": [
+    {"name": "hilly mountain range", "regions": ["sto"], "source": "wiki: Sto Plains, Morpork and Carrack Mountains, range along the far south edge"},
+    {"name": "mountains", "regions": ["ramtops", "cwc", "uberwald", "icelands"], "source": "wiki: the Ramtops and the Counterweight Continent's ranges"}
+  ],
+  "006e00": [
+    {"name": "jungle", "regions": ["klatch"], "source": "wiki: northern Klatch, around Al-Ybi, Philosopher's Way west of Kom"},
+    {"name": "Uberwald forest", "regions": ["uberwald", "ramtops"], "source": "wiki: Uberwald; room titles 'Uberwald forest'"}
+  ],
+  "ffbe00": [
+    {"name": "Eritian Desert", "regions": ["klatch_north"], "source": "room titles 'Eritian Desert road'"},
+    {"name": "Tsortean desert", "regions": ["klatch_middle"], "source": "wiki: west and north of Djelibeybi"},
+    {"name": "Ephebian desert", "regions": ["klatch_south"], "source": "wiki: south of Djelibeybi; room titles 'Ephebian desert'"}
+  ],
+  "219421": [
+    {"name": "forest", "regions": ["sto"], "source": "wiki: Sto Plains, small stands, large areas to the south, around Skund Forest"},
+    {"name": "deciduous forest", "regions": ["ramtops", "cwc", "uberwald", "icelands"], "source": "wiki: Ramtops and the Counterweight Continent"}
+  ],
+  "008400": [
+    {"name": "evergreen forest", "regions": ["ramtops", "cwc", "uberwald", "icelands"], "source": "wiki: all over the Ramtops, a little in the Counterweight Continent"}
+  ],
+  "08ce08": [
+    {"name": "plains", "regions": ["sto"], "source": "wiki: most of the Sto Plains"},
+    {"name": "grassy plain", "regions": ["klatch"], "source": "wiki: all over Klatch, mostly around rivers"}
+  ],
+  "ffff80": [
+    {"name": "sandy beach", "regions": ["klatch", "cwc"], "source": "wiki: Klatch along the Circle Sea; Counterweight Continent along the Turnwise Ocean"},
+    {"name": "rocky beach", "regions": ["sto", "ramtops", "icelands", "uberwald"], "source": "wiki: Sto Plains edge of the Circle Sea; along the Widdershins Ocean"}
+  ],
+  "ade700": [
+    {"name": "swamp", "regions": ["klatch"], "source": "wiki: Klatch, west edge of the Tsortean Desert; far southwest"},
+    {"name": "marshland", "regions": ["ramtops", "sto", "uberwald"], "source": "wiki: Ramtops, west of Gloomy Forest along the Ankh, west of the Temple of Cool"}
+  ],
+  "80ff80": [
+    {"name": "cabbage fields", "regions": ["sto"], "source": "wiki: Sto Plains around Ankh-Morpork, reaching the Carrack Mountains"},
+    {"name": "farms", "regions": ["klatch"], "source": "wiki: farms around Djelibeybi and Chronides"}
+  ],
+  "a3c000": [
+    {"name": "savanna", "regions": ["klatch"], "source": "wiki: a large part of Klatch"}
+  ],
+  "b6d0d0": [
+    {"name": "rainforest", "regions": ["klatch"], "source": "wiki: southwest and northwest corners of Klatch; room title 'swamp edge near some rainforest'"}
+  ],
+  "002f52": [
+    {"name": "cliffs", "regions": ["sto"], "source": "wiki: Sto Plains along the Circle Sea"}
+  ],
+  "108c18": [
+    {"name": "mixed forest", "regions": ["ramtops", "uberwald", "icelands", "cwc"], "source": "wiki: Ramtops northeast of the Leggit Loop, Uberwald and beyond"}
+  ],
+  "08ef08": [
+    {"name": "meadow", "regions": ["ramtops", "cwc"], "source": "wiki: small areas across the Ramtops and the Counterweight Continent"}
+  ],
+  "b2b259": [
+    {"name": "seashore", "regions": ["icelands", "cwc", "uberwald", "ramtops"], "source": "wiki: ice lands, Counterweight Continent coast, past Uberwald"}
+  ]
+}

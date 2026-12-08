@@ -2,7 +2,8 @@
 """Build the trimmed browser database for the Discworld map reader.
 
 Reads (never writes) maps/map_database.db and the Lua tables in QuowMinimap.xml,
-and writes public/data/discworld.<hash>.db plus public/data/manifest.json.
+and writes public/data/discworld.<hash>.db, public/data/map.<hash>.png (Quow's whole-Disc map, for the
+map picture) and public/data/manifest.json.
 Also writes reports/bearings.txt, the source material for the world overview.
 
 Usage: python3 scripts/build_db.py
@@ -115,7 +116,8 @@ def parse_world_hotzones(text: str) -> list[dict]:
         m = pat.search(line)
         if m:
             x1, y1, x2, y2 = (num(m[i]) for i in range(1, 5))
-            out.append({"name": LANDMARK_NAMES.get(m[6], m[6]), "world_x": (x1 + x2) / 2, "world_y": (y1 + y2) / 2, "room_id": m[5]})
+            out.append({"name": LANDMARK_NAMES.get(m[6], m[6]), "world_x": (x1 + x2) / 2, "world_y": (y1 + y2) / 2,
+                        "x1": min(x1, x2), "y1": min(y1, y2), "x2": max(x1, x2), "y2": max(y1, y2), "room_id": m[5]})
     return out
 
 
@@ -351,9 +353,13 @@ def main() -> int:
                     [(m, a[0], a[1], a[2]) for m, a in sorted(anchors.items())])
     out.commit()
 
+    # The whole-Disc grid (scripts/build_grid.py): cells of Quow's terrain map, for grid navigation.
+    import build_grid
+    build_grid.build(out, hotzones)
+
     counts = {t: out.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
               for t in ("rooms", "exits", "shops", "maps", "place_aliases", "landmarks",
-                        "map_parts", "region_groups", "map_world_anchor")}
+                        "map_parts", "region_groups", "map_world_anchor", "grid_cells")}
     out.execute("INSERT INTO meta VALUES ('counts', ?)", (json.dumps(counts),))
     out.commit()
     out.execute("VACUUM")
@@ -365,8 +371,17 @@ def main() -> int:
             old.unlink()
     final = OUT_DIR / f"discworld.{digest}.db"
     tmp.rename(final)
+    # Quow's whole-Disc map image, for the `map on` picture (the owner chose to publish it with the site).
+    map_src = ROOT / "maps" / "discwhole.png"
+    map_bytes = map_src.read_bytes()
+    map_name = f"map.{hashlib.sha256(map_bytes).hexdigest()[:12]}.png"
+    for old in OUT_DIR.glob("map.*.png"):
+        if old.name != map_name:
+            old.unlink()
+    (OUT_DIR / map_name).write_bytes(map_bytes)
     (OUT_DIR / "manifest.json").write_text(json.dumps(
-        {"db": final.name, "version": digest, "bytes": final.stat().st_size, "counts": counts}, indent=2) + "\n")
+        {"db": final.name, "version": digest, "bytes": final.stat().st_size, "map": map_name, "counts": counts},
+        indent=2) + "\n")
 
     # --- sanity checks -----------------------------------------------------------
     src_rooms = src.execute("SELECT COUNT(*) FROM rooms").fetchone()[0]

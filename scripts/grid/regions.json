@@ -1,0 +1,14 @@
+{
+  "_comment": "Coarse regions in map pixels (x right, y down; one pixel per mile), used to choose between the wiki's terrain names for a colour. Drawn from Quow's hot zones and the starturtle domain pages: Klatch west of the Circle Sea; the Sto Plains around Ankh-Morpork; the Ramtops from x 1800 east to the ice; Uberwald south of the Ramtops; the ice lands; the Counterweight Continent. Klatch is split at Djelibeybi's latitude (the Djel) and at the Eritian Desert road, so desert can be named Ephebian, Tsortean or Eritian. Later entries win where they overlap.",
+  "regions": [
+    {"id": "klatch_north", "group": "klatch", "polygon": [[0, 0], [760, 0], [760, 3300], [0, 3300]]},
+    {"id": "klatch_middle", "group": "klatch", "polygon": [[0, 3300], [760, 3300], [760, 3700], [0, 3700]]},
+    {"id": "klatch_south", "group": "klatch", "polygon": [[0, 3700], [760, 3700], [760, 5000], [0, 5000]]},
+    {"id": "sto", "group": "sto", "polygon": [[760, 2700], [1800, 2700], [1800, 5000], [760, 5000]]},
+    {"id": "ramtops", "group": "ramtops", "polygon": [[1800, 2700], [3480, 2700], [3480, 4380], [1800, 4380]]},
+    {"id": "uberwald", "group": "uberwald", "polygon": [[1800, 4380], [3480, 4380], [3480, 5000], [1800, 5000]]},
+    {"id": "icelands", "group": "icelands", "polygon": [[3480, 2700], [4100, 2700], [4100, 5000], [3480, 5000]]},
+    {"id": "cwc", "group": "cwc", "polygon": [[3300, 0], [5809, 0], [5809, 2700], [3300, 2700]]},
+    {"id": "cwc_east", "group": "cwc", "polygon": [[4100, 2700], [5809, 2700], [5809, 5000], [4100, 5000]]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Named terrain areas. Each seed is snapped to the nearest pixel of its colour inside 'box' [x1, y1, x2, y2], then flood-filled across that colour, staying inside the box. Names from the wiki (wiki-terrains.md) and Quow's hot zones; 'Mountains of the Sun' comes from the project's own world overview and is not on the wiki.",
+  "areas": [
+    {"name": "the Morpork Mountains", "colour": "a0a0a0", "x": 1100, "y": 3850, "box": [980, 3740, 1200, 4060]},
+    {"name": "the Carrack Mountains", "colour": "a0a0a0", "x": 1580, "y": 3620, "box": [1460, 3380, 1700, 3820]},
+    {"name": "the Skund Forest", "colour": "219421", "x": 1493, "y": 3908, "box": [1400, 3800, 1760, 4200]},
+    {"name": "the Gloomy Forest", "colour": "008400", "x": 1856, "y": 3628, "box": [1800, 3580, 1900, 3680]},
+    {"name": "the Ramtops", "colour": "a0a0a0", "x": 2400, "y": 3800, "box": [1800, 2700, 3480, 4380]},
+    {"name": "the Mountains of the Sun", "colour": "a0a0a0", "x": 200, "y": 3100, "box": [0, 2700, 760, 3600]},
+    {"name": "the Hub", "colour": "adffb5", "x": 2848, "y": 3635, "box": [2780, 3570, 2910, 3700]}
+  ]
+}

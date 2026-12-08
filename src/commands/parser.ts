@@ -10,7 +10,7 @@
  *   6. unknown, with a did-you-mean suggestion
  */
 import { COMPASS_WORDS, expandExit, parseNumberWords } from "../describe/directions";
-import { COMMANDS, type CommandDef, type CommandId } from "./registry";
+import { commandsFor, type CommandDef, type CommandId, type Mode } from "./registry";
 
 export interface ExitOption {
   /** Index into the room's exit list. */
@@ -107,16 +107,31 @@ function matchCommand(text: string, defs: readonly CommandDef[]): { id: CommandI
   return best ? { id: best.id, args: best.args } : null;
 }
 
-const ALL = COMMANDS as readonly CommandDef[];
-const PRIORITY = ALL.filter((c) => c.priority);
-const NORMAL = ALL.filter((c) => !c.priority);
+const BY_MODE = new Map<Mode, { all: readonly CommandDef[]; priority: CommandDef[]; normal: CommandDef[] }>();
+function commandSets(mode: Mode) {
+  let sets = BY_MODE.get(mode);
+  if (!sets) {
+    const all = commandsFor(mode);
+    sets = { all, priority: all.filter((c) => c.priority), normal: all.filter((c) => !c.priority) };
+    BY_MODE.set(mode, sets);
+  }
+  return sets;
+}
 
-export function parse(input: string, exits: readonly ExitOption[]): Parsed {
+/** Parse in a mode: "rooms" (exits, search results) or "grid" (moving across the whole-Disc map). */
+export function parse(input: string, exits: readonly ExitOption[], mode: Mode = "rooms"): Parsed {
   const text = normalize(input);
   if (!text) return { type: "empty" };
+  const { priority: PRIORITY, normal: NORMAL } = commandSets(mode);
 
   const pri = matchCommand(text, PRIORITY);
   if (pri) return { type: "command", ...pri };
+
+  if (mode === "grid") {
+    const cmd = matchCommand(text, NORMAL);
+    if (cmd) return { type: "command", ...cmd };
+    return { type: "unknown", input: text, suggestion: suggest(text, exits, mode) };
+  }
 
   const n = readNumber(text);
   if (n !== null) return { type: "result", n };
@@ -134,7 +149,7 @@ export function parse(input: string, exits: readonly ExitOption[]): Parsed {
 
   if (COMPASS_WORDS.has(text)) return { type: "noSuchExit", input: text };
 
-  return { type: "unknown", input: text, suggestion: suggest(text, exits) };
+  return { type: "unknown", input: text, suggestion: suggest(text, exits, mode) };
 }
 
 /** Levenshtein distance, capped for speed. */
@@ -154,12 +169,15 @@ export function editDistance(a: string, b: string): number {
 }
 
 /** Closest command word or exit to a mistyped first word ("nrth" -> "north"). Never acted on, only suggested. */
-export function suggest(text: string, exits: readonly ExitOption[]): string | null {
+export function suggest(text: string, exits: readonly ExitOption[], mode: Mode = "rooms"): string | null {
+  const ALL = commandSets(mode).all;
   // There is no go command: "go north" -> north, "go 3" -> 3, "go back" -> back.
-  const go = text.match(/^(?:go|goto|walk to)\s+(?:to\s+)?(.+)$/);
+  const go = text.match(/^(?:go|goto|walk to|walk|move)\s+(?:to\s+)?(.+)$/);
   if (go) {
     const rest = go[1];
-    if (rest === "back" || readNumber(rest) !== null || matchExit(rest, exits).kind === "one") return rest;
+    if (mode === "grid") {
+      if (ALL.some((c) => c.id === "step" && c.names.includes(rest))) return rest;
+    } else if (rest === "back" || readNumber(rest) !== null || matchExit(rest, exits).kind === "one") return rest;
   }
   // The command list and the topics are part of help.
   if (/^(commands?|command list|topics?)$/.test(text)) return "help";

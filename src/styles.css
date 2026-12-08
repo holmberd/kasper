@@ -169,3 +169,24 @@ body.app #command-form {
 .help-page dd {
   margin: 0 0 0.75rem 1rem;
 }
+
+/* The map picture (`map on`): Quow's map around your square, scaled to fit, kept pixel-sharp. */
+#map-view {
+  margin: 0.5rem 0 0.75rem;
+}
+
+#map-view canvas {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  image-rendering: pixelated;
+  border: 1px solid var(--border);
+}
+
+#map-view figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+

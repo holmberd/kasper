@@ -34,38 +34,30 @@ async function expectNoAxeViolations(page: Page): Promise<void> {
   expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
 
-test("keyboard journey: search, select, walk, back, direction, look", async ({ page }) => {
+test("keyboard journey across the grid: look and move", async ({ page }) => {
   await ready(page);
   await expect(page.getByLabel("Input", { exact: true })).toBeFocused();
+  await expect(page.locator("#latest")).toContainText("or a direction such as north to move across the map, starting over Ankh-Morpork.");
   await run(page, "help", "Type a command and press Enter.");
-  await run(page, "place mended drum", /\d+ rooms match mended drum/);
-  const bar = await run(page, "2", "bar of the Mended Drum");
-  const barLines = bar.split("\n");
-  expect(barLines.slice(0, 3)).toEqual([
-    "bar of the Mended Drum.",
-    "Inside.",
-    "Ankh-Morpork Buildings. Part of Ankh-Morpork, south of centre.",
-  ]);
-  expect(barLines[barLines.length - 1]).toBe("There are four obvious exits: north, south, west and up.");
-  expect(bar).toContain("Streets nearby: Short Street, 2 rooms south;");
-  await expect(page).toHaveTitle("bar of the Mended Drum – Discworld Map Reader");
-  await expect(page).toHaveURL(/#room=964ea3c5f971d538232e683612cd41900c232bdd$/);
-  await run(page, "w", "western part of the Mended Drum");
-  await run(page, "back", "bar of the Mended Drum");
-  await run(page, "direction ephebe", /^Ephebe is to the southwest, \d+ rooms away\./);
-  await run(page, "place ephebe", "Result 123 is the place shortcut for Ephebe.");
-  await run(page, "123", "Impartiality Avenue");
-  await run(page, "where", "\nEphebe, ");
+  const am = (await run(page, "look", /^Ankh-Morpork is here\./)).split("\n");
+  expect(am).toContain("The river Ankh flows in from the east and out to the west.");
+  expect(am.at(-1)).toBe("Row 188 of 251, column 60 of 292.");
+  await run(page, "e", "Row 188 of 251, column 61 of 292.");
+  await run(page, "east", /^Sto-Lat is here\./);
+  await run(page, "w", "column 61 of 292");
+  await run(page, "west", /^Ankh-Morpork is here\./);
+  await run(page, "where", "Row 188 of 251, column 60 of 292.");
+  // Room search is hidden on the grid.
+  await run(page, "place drum", "I don't know the command place drum.");
   // Only the latest answer is on the page; there is no History section.
   await expect(page.locator("main article")).toHaveCount(1);
   await expect(page.getByRole("heading", { level: 2, name: "History" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Latest" })).toHaveCount(0);
   await expectNoAxeViolations(page);
 });
 
 test("the command box is the only thing that can take focus", async ({ page }) => {
   await ready(page);
-  await run(page, "place drum", "Result 16 is the place shortcut for The Drum.");
+  await run(page, "look", "Ankh-Morpork is here.");
   const focusable = await page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, [tabindex], contenteditable")]
       .filter((el) => !el.hasAttribute("disabled") && el.tabIndex >= 0)
@@ -110,11 +102,11 @@ test("output is above the input box, which sits at the bottom with no visible la
 
 test("dictation-style input works", async ({ page }) => {
   await ready(page);
-  await run(page, "Place mended drum.", /rooms match mended drum/);
-  await run(page, "Two.", "bar of the Mended Drum");
-  await run(page, "North.", "toilets of the Mended Drum");
-  await run(page, "Back.", "bar of the Mended Drum");
+  await run(page, "East.", "column 61 of 292");
+  await run(page, "West.", "Ankh-Morpork is here.");
+  await run(page, "Look.", "Ankh-Morpork is here.");
   await run(page, "nrth", "Did you mean north?");
+  await run(page, "Go north.", "Did you mean north?");
 });
 
 test("up and down arrows recall commands and announce them", async ({ page }) => {
@@ -124,17 +116,17 @@ test("up and down arrows recall commands and announce them", async ({ page }) =>
   await input.press("ArrowUp");
   await expect(announcer).toHaveText("No earlier commands.");
   await run(page, "help", "Type a command and press Enter.");
-  await run(page, "place drum", "15 rooms match drum.");
+  await run(page, "look", "Ankh-Morpork is here.");
   await input.press("ArrowUp");
-  await expect(input).toHaveValue("place drum");
-  await expect(announcer).toHaveText("Previous command: place drum");
+  await expect(input).toHaveValue("look");
+  await expect(announcer).toHaveText("Previous command: look");
   await input.press("ArrowUp");
   await expect(input).toHaveValue("help");
   await expect(announcer).toHaveText("Previous command: help");
   await input.press("ArrowUp");
   await expect(announcer).toHaveText("No earlier commands.");
   await input.press("ArrowDown");
-  await expect(announcer).toHaveText("Next command: place drum");
+  await expect(announcer).toHaveText("Next command: look");
   await input.press("ArrowDown");
   await expect(input).toHaveValue("");
   await expect(announcer).toHaveText("Blank.");
@@ -149,15 +141,15 @@ test("earlier commands are offered as suggestions on the input box", async ({ pa
   await expect(input).toHaveAttribute("list", "cmd-recent");
   await expect(input).not.toHaveAttribute("autocomplete", "off");
   expect(await options()).toEqual([]);
-  await run(page, "place drum", "15 rooms match drum.");
+  await run(page, "look", "Ankh-Morpork is here.");
   await run(page, "help", "Type a command and press Enter.");
-  await run(page, "place drum", "15 rooms match drum.");
+  await run(page, "look", "Ankh-Morpork is here.");
   // Most recent first, each command once.
-  expect(await options()).toEqual(["place drum", "help"]);
+  expect(await options()).toEqual(["look", "help"]);
   // With part of a command typed, the arrow keys are left to the browser's suggestion list.
-  await input.fill("pla");
+  await input.fill("lo");
   await input.press("ArrowUp");
-  await expect(input).toHaveValue("pla");
+  await expect(input).toHaveValue("lo");
 });
 
 test("the voice starts on, and Escape turns it off and on", async ({ page }) => {
@@ -203,27 +195,52 @@ test("the built-in voice says Voice off before it goes quiet", async ({ page }) 
   await expect.poll(lastSpoken).toBe("Voice off.");
 });
 
-test("browser Back returns to the previous room", async ({ page }) => {
+test("map on shows a picture of the squares around you, which follows you and is never focusable", async ({ page }, info) => {
   await ready(page);
-  await run(page, "place drum", "15 rooms match drum.");
-  await run(page, "15", "north end of Short Street outside the Mended Drum");
-  await run(page, "n", "entrance to the Mended Drum");
-  await page.goBack();
-  await expect(page.locator("#announcer")).toContainText("north end of Short Street outside the Mended Drum");
-  await expect(page.locator("#latest article h2")).toHaveText("Room");
+  const figure = page.locator("#map-view");
+  const canvas = page.getByRole("img", { name: /^Map picture:/ });
+  await expect(figure).toBeHidden();
+  await run(page, "map on", "Map on.");
+  await expect(figure).toBeVisible();
+  await expect(canvas).toHaveAccessibleName("Map picture: row 188 of 251, column 60 of 292, outlined in yellow.");
+  await expect(page.locator("#map-caption")).toContainText("Your square, row 188, column 60, is outlined in yellow.");
+  // Quow's map is drawn: the canvas is not all black.
+  await expect.poll(() => page.evaluate(() => {
+    const c = document.getElementById("map-canvas") as HTMLCanvasElement;
+    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    let lit = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 60) lit++;
+    return lit;
+  })).toBeGreaterThan(1000);
+  await run(page, "e", "column 61 of 292");
+  await expect(canvas).toHaveAccessibleName("Map picture: row 188 of 251, column 61 of 292, outlined in yellow.");
+  const focusable = await page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea, canvas, [tabindex]")]
+      .filter((el) => el.tabIndex >= 0)
+      .map((el) => el.id),
+  );
+  expect(focusable).toEqual(["cmd"]);
+  await expectNoAxeViolations(page);
+  if (info.project.name === "desktop") await page.screenshot({ path: "test-results/map-on.png" });
+  // Remembered after a reload, and hidden again with map off.
+  await page.reload();
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(figure).toBeVisible();
+  await run(page, "map off", "Map off.");
+  await expect(figure).toBeHidden();
 });
 
-test("a room link opens that room", async ({ page }) => {
+test("a room link does not open room navigation, which is hidden", async ({ page }) => {
   await page.goto("./#room=801621fc9307a20a40cb01f59c9f97590d685ad5");
-  await expect(page.locator("#latest")).toContainText("western part of the Mended Drum", { timeout: 30_000 });
-  await expect(page.locator("#latest article h2")).toHaveText("Room");
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(page.locator("#latest")).not.toContainText("western part of the Mended Drum");
 });
 
 test("no horizontal scrolling at 320px wide", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await ready(page);
-  await run(page, "place kings road", /rooms match kings road/);
-  await run(page, "help place", "Place: Find rooms by name");
+  await run(page, "look", "Ankh-Morpork is here.");
+  await run(page, "help north", "A direction: Move one square across the map of the Disc.");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const box = await page.getByLabel("Input", { exact: true }).boundingBox();
@@ -232,8 +249,11 @@ test("no horizontal scrolling at 320px wide", async ({ page }) => {
 
 test("help page renders every command and passes axe", async ({ page }) => {
   await page.goto("./help.html");
-  await expect(page.getByRole("heading", { level: 4, name: "place" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 4, name: "A direction" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 4, name: "look" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "Speech and settings" })).toBeVisible();
+  // Room commands are hidden on the grid.
+  await expect(page.getByRole("heading", { level: 4, name: "place" })).toHaveCount(0);
   await expectNoAxeViolations(page);
 });
 
@@ -255,6 +275,6 @@ test("works offline after the first visit", async ({ page, context }, info) => {
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
-  await run(page, "place drum", "15 rooms match drum.");
-  await run(page, "2", "bar of the Mended Drum");
+  await run(page, "look", "Ankh-Morpork is here.");
+  await run(page, "e", "column 61 of 292");
 });

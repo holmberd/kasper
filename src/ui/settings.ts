@@ -13,6 +13,7 @@ export function loadSettings(): Settings {
       settings.pageSize = saved.pageSize;
     }
     if (typeof saved.echo === "boolean") settings.echo = saved.echo;
+    if (typeof saved.showMap === "boolean") settings.showMap = saved.showMap;
     if (saved.voice) {
       if (typeof saved.voice.enabled === "boolean") settings.voice.enabled = saved.voice.enabled;
       if (typeof saved.voice.rate === "number" && saved.voice.rate >= 0.5 && saved.voice.rate <= 2) {

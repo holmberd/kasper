@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { exitOptions, normalize, parse, suggest } from "../../src/commands/parser";
-import { COMMANDS, findCommandForHelp, type CommandDef } from "../../src/commands/registry";
+import { COMMANDS, commandsFor, findCommandForHelp, type CommandDef } from "../../src/commands/registry";
 
 const drumWest = exitOptions([{ exit: "se" }, { exit: "e" }, { exit: "n" }]);
 const market = exitOptions([{ exit: "n" }, { exit: "enter stall" }, { exit: "entrance" }, { exit: "journey w" }, { exit: "stairs" }]);
@@ -84,9 +84,11 @@ describe("registry", () => {
     }
   });
 
-  it("has unique command names", () => {
-    const names = (COMMANDS as readonly CommandDef[]).flatMap((c) => c.names);
-    expect(new Set(names).size).toBe(names.length);
+  it("has unique command names within each mode", () => {
+    for (const mode of ["rooms", "grid"] as const) {
+      const names = commandsFor(mode).flatMap((c) => c.names);
+      expect(new Set(names).size, mode).toBe(names.length);
+    }
   });
 
   it("finds help by alias", () => {
@@ -95,8 +97,18 @@ describe("registry", () => {
     expect(findCommandForHelp("dir")?.id).toBe("direction");
   });
 
-  it("uses no single-letter names except l and ?", () => {
-    const short = (COMMANDS as readonly CommandDef[]).flatMap((c) => c.names).filter((n) => n.length === 1);
+  it("in room mode uses no single-letter names except l and ?, since n s e w u d are exits", () => {
+    const short = commandsFor("rooms").flatMap((c) => c.names).filter((n) => n.length === 1);
     expect(short.sort()).toEqual(["?", "l"]);
+  });
+
+  it("in grid mode the compass letters move, and room commands are hidden", () => {
+    const short = commandsFor("grid").flatMap((c) => c.names).filter((n) => n.length === 1);
+    expect(short.sort()).toEqual(["?", "e", "l", "n", "s", "w"]);
+    expect(parse("ne", [], "grid")).toEqual({ type: "command", id: "step", args: "" });
+    expect(parse("look", [], "grid")).toEqual({ type: "command", id: "survey", args: "" });
+    expect(parse("place drum", [], "grid")).toMatchObject({ type: "unknown" });
+    expect(parse("3", [], "grid")).toMatchObject({ type: "unknown" });
+    expect(suggest("go north", [], "grid")).toBe("north");
   });
 });

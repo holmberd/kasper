@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { Engine, DEFAULT_SETTINGS, replyText, type Settings } from "../../src/commands/engine";
+import type { Mode } from "../../src/commands/registry";
 import { MapStore, asyncLocal } from "../../src/data/store";
 import type { SqlDb } from "../../src/data/types";
 
@@ -30,7 +31,8 @@ export interface TestEngine {
   say(input: string): Promise<string>;
 }
 
-export async function makeEngine(): Promise<TestEngine> {
+/** An engine on the built map DB. Room mode by default (the room tests); pass "grid" for the whole-Disc grid. */
+export async function makeEngine(mode: Mode = "rooms"): Promise<TestEngine> {
   const settings: Settings = structuredClone(DEFAULT_SETTINGS);
   const t: TestEngine = {
     engine: null as unknown as Engine,
@@ -41,7 +43,7 @@ export async function makeEngine(): Promise<TestEngine> {
   t.engine = new Engine(asyncLocal(openStore()), settings, {
     speech: { available: () => true, stop: () => void t.stopped++, voices: () => ["Alpha", "Beta"] },
     saveSettings: () => undefined,
-  });
+  }, { mode });
   await t.engine.init();
   return t;
 }

@@ -2,8 +2,8 @@
 import { sameStreet, streetNames } from "../describe/location";
 import { ExitGraph, type EdgeRow } from "./graph";
 import type {
-  Anchor, Exit, Landmark, MapInfo, MapPart, NearbyRoom, NearestMatch, PathStep, PlaceAlias, Room, SearchHit,
-  SqlDb, Surroundings,
+  Anchor, Exit, GridCellData, GridInfo, Landmark, MapInfo, MapPart, NearbyRoom, NearestMatch, PathStep, PlaceAlias,
+  Room, SearchHit, SqlDb, Surroundings,
 } from "./types";
 
 export const WORLD_MAP = 99;
@@ -91,6 +91,25 @@ export class MapStore {
 
   landmarks(): Landmark[] {
     return this.db.all<Landmark>("SELECT name, world_x AS worldX, world_y AS worldY, room FROM landmarks");
+  }
+
+  /** The whole-Disc grid's size and start cell, or null if the database was built without it. */
+  gridInfo(): GridInfo | null {
+    try {
+      return (
+        this.db.all<GridInfo>(
+          "SELECT cell, cols, rows, origin_x AS originX, origin_y AS originY, start_col AS startCol, start_row AS startRow FROM grid",
+        )[0] ?? null
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  /** One grid cell (columns and rows from 1), or null when the whole cell is unknown. */
+  gridCell(col: number, row: number): GridCellData | null {
+    const r = this.db.all<{ data: string }>("SELECT data FROM grid_cells WHERE col = ? AND row = ?", [col, row])[0];
+    return r ? (JSON.parse(r.data) as GridCellData) : null;
   }
 
   anchors(): Anchor[] {

@@ -1,6 +1,6 @@
-/** Renders help.html from the same registry the `help` command uses. */
+/** Renders help.html from the same registry the `help` command uses, for the mode players use (the grid). */
 import "./styles.css";
-import { CATEGORIES, COMMANDS, commandById, type CommandDef } from "./commands/registry";
+import { CATEGORIES, commandById, commandsFor, type CommandDef, type Mode } from "./commands/registry";
 import { GENERAL_HELP } from "./content/help-topics";
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, id?: string): HTMLElementTagNameMap[K] {
@@ -13,8 +13,12 @@ function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, id?: s
 function label(def: CommandDef): string {
   if (def.id === "select") return "A number";
   if (def.id === "move") return "An exit name";
+  if (def.id === "step") return "A direction";
   return def.names[0];
 }
+
+const MODE: Mode = "grid";
+const visible = (d: CommandDef | undefined): d is CommandDef => !!d && (!d.mode || d.mode === MODE);
 
 const main = document.getElementById("help")!;
 const parts: HTMLElement[] = [];
@@ -30,19 +34,21 @@ for (const t of GENERAL_HELP) parts.push(el("p", t));
 
 parts.push(el("h2", "Commands"));
 for (const cat of CATEGORIES) {
+  const defs = commandsFor(MODE).filter((c) => c.category === cat);
+  if (!defs.length) continue;
   parts.push(el("h3", cat));
-  for (const def of (COMMANDS as readonly CommandDef[]).filter((c) => c.category === cat)) {
+  for (const def of defs) {
     parts.push(el("h4", label(def), `cmd-${def.id}`));
     parts.push(el("p", def.summary));
     parts.push(el("p", `Type: ${def.syntax}`));
     for (const d of def.details) parts.push(el("p", d));
-    if (def.names.length > 1) parts.push(el("p", `Other ways to type it: ${def.names.slice(1).join(", ")}.`));
+    if (def.names.length > 1 && def.id !== "step") parts.push(el("p", `Other ways to type it: ${def.names.slice(1).join(", ")}.`));
     const dl = el("dl");
     for (const ex of def.examples) {
       dl.append(el("dt", `Example: ${ex.input}`), el("dd", ex.reply));
     }
     parts.push(dl);
-    const see = def.seeAlso.map((id) => commandById(id)).filter((d): d is CommandDef => !!d);
+    const see = def.seeAlso.map((id) => commandById(id)).filter(visible);
     if (see.length) parts.push(el("p", `See also: ${see.map(label).join(", ")}.`));
     for (const f of def.footer ?? []) parts.push(el("p", f));
   }
@@ -52,7 +58,7 @@ parts.push(el("h2", "Accessibility"));
 for (const t of [
   "This map aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. It is text only: the map page has a single input box, every answer is plain text, and answers are announced to screen readers.",
   "It is checked automatically with the axe accessibility engine on desktop and phone screen sizes, in light and dark mode.",
-  "Room descriptions are limited to the room title, its type and its exits, because the underlying map data has no longer descriptions. Each room is followed by a few lines about where it is and what is nearby. Exits are listed in a fixed order (compass directions clockwise from north, then up and down, then named exits), which may differ from the order the game uses.",
+  "The map of the Disc is read from Quow's terrain map, one pixel per mile, in squares 20 miles across. Terrain names follow the Discworld MUD wiki. Where a road leads is worked out by following it on the map to the first town; towns without a name on Quow's map are called small settlements. Town and city descriptions are drafts from the Discworld MUD domain pages and Quow's map.",
 ]) {
   parts.push(el("p", t));
 }

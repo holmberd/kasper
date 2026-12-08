@@ -105,3 +105,33 @@ export interface NearestMatch {
 export interface SqlDb {
   all<T = Record<string, unknown>>(sql: string, params?: readonly unknown[]): T[];
 }
+
+/** The whole-Disc grid laid over Quow's terrain map (scripts/build_grid.py). Columns and rows count from 1. */
+export interface GridInfo {
+  /** Cell size in miles (map pixels). */
+  cell: number;
+  /** Map pixel at the top-left corner of column 1, row 1 (may be off the map). */
+  originX: number;
+  originY: number;
+  cols: number;
+  rows: number;
+  startCol: number;
+  startRow: number;
+}
+
+/** One grid cell, as stored by the build. Short keys keep the database small. Missing cells are unknown. */
+export interface GridCellData {
+  /** Percent of the cell that is unknown (black on Quow's map). */
+  u?: number;
+  /** Terrain, largest first: wiki name, percent, and the named area it belongs to. */
+  t?: { n: string; p: number; a?: string }[];
+  /** Seas and lakes: name, percent, and which way from the centre when they cover only part of the cell. */
+  w?: { n: string; p: number; d?: string }[];
+  /** Places in the cell, and where in the cell they are ("centre" or a compass direction). */
+  pl?: { n: string; d: string }[];
+  /** Roads crossing the cell's edge: direction, road name, kind (trail, track, path), the first town it reaches, or unknown. */
+  r?: { d: string; n?: string; k?: string; to?: string; u?: 1 }[];
+  /** Rivers: name, directions it flows in from and out to, the sea it reaches here, or directions when the flow is unknown. */
+  v?: { n: string; in?: string[]; out?: string[]; mouth?: string; runs?: string[] }[];
+}
+

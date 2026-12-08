@@ -3,7 +3,7 @@
 /** General help (`help`): these paragraphs, then the command list, then HELP_PAGE_NOTE. */
 export const GENERAL_HELP: string[] = [
   "Type a command and press Enter. Type repeat to hear the last answer again.",
-  "Type help and a command name for details, for example help place.",
+  "Type help and a command name for details, for example help look.",
 ];
 
 /** Last line of `help` in the app (not shown on help.html itself). */

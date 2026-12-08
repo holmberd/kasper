@@ -7,3 +7,7 @@ public/data/discworld.tmp.db
 # Quow's source map data: kept out of the repo. Copy it in to rebuild public/data with npm run data.
 maps/
 QuowMinimap.xml
+__pycache__/
+
+# Crops of Quow's map for naming settlements (scripts/mark_settlements.py); Quow's images stay out of the repo.
+reports/settlements/

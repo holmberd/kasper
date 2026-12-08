@@ -1,7 +1,8 @@
 {
-  "db": "discworld.4a37eb78c2a3.db",
-  "version": "4a37eb78c2a3",
-  "bytes": 3174400,
+  "db": "discworld.b2d6f66f4869.db",
+  "version": "b2d6f66f4869",
+  "bytes": 5345280,
+  "map": "map.0c1123c4784b.png",
   "counts": {
     "rooms": 18763,
     "exits": 36899,
@@ -11,6 +12,7 @@
     "landmarks": 47,
     "map_parts": 21,
     "region_groups": 56,
-    "map_world_anchor": 51
+    "map_world_anchor": 51,
+    "grid_cells": 33623
   }
 }

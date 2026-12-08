@@ -155,21 +155,21 @@ test("earlier commands are offered as suggestions on the input box", async ({ pa
   await expect(input).toHaveValue("lo");
 });
 
-test("the voice starts on, and Escape turns it off and on", async ({ page }) => {
+test("the voice starts off, and Escape turns it on and off", async ({ page }) => {
   await ready(page);
   const input = page.getByLabel("Input", { exact: true });
   const announcer = page.locator("#announcer");
-  await run(page, "settings", "Built-in voice on");
-  await input.press("Escape");
-  await expect(announcer).toHaveText("Voice off. Press Escape to turn it on again.");
   await run(page, "settings", "Built-in voice off");
   await input.press("Escape");
   await expect(announcer).toHaveText(/^Voice on\. Press Escape to turn it off\./);
-  await run(page, "voice off", "Voice off");
+  await run(page, "settings", "Built-in voice on");
+  await input.press("Escape");
+  await expect(announcer).toHaveText("Voice off. Press Escape to turn it on again.");
+  await run(page, "voice on", "Voice on");
   // The choice is remembered.
   await page.reload();
   await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
-  await run(page, "settings", "Built-in voice off");
+  await run(page, "settings", "Built-in voice on");
 });
 
 test("the built-in voice says Voice off before it goes quiet", async ({ page }) => {
@@ -185,7 +185,11 @@ test("the built-in voice says Voice off before it goes quiet", async ({ page }) 
   test.skip(!(await page.evaluate(() => "speechSynthesis" in window)), "no built-in voice in this browser");
   const input = page.getByLabel("Input", { exact: true });
   const lastSpoken = () => page.evaluate(() => (window as unknown as { spoken: string[] }).spoken.at(-1));
-  // On by default: answers are spoken.
+  // Off by default: nothing is spoken until it is turned on.
+  await run(page, "help", "Type a command and press Enter.");
+  expect(await lastSpoken()).toBeUndefined();
+  await input.press("Escape");
+  await expect.poll(lastSpoken).toBe("Voice on.");
   await run(page, "help", "Type a command and press Enter.");
   await expect.poll(lastSpoken).toContain("help.html");
   await input.press("Escape");

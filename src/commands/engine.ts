@@ -47,7 +47,7 @@ export interface Settings {
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  pageSize: 30, echo: false, showMap: false, voice: { enabled: true, rate: 1, name: null },
+  pageSize: 30, echo: false, showMap: false, voice: { enabled: false, rate: 1, name: null },
 };
 
 export interface SpeechControl {

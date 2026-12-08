@@ -181,7 +181,7 @@ describe("grid navigation", () => {
     for (const hidden of ["place:", "exits:", "regions:", "direction:", "page size:", "back:", "describe:"]) {
       expect(lines.some((l) => l.startsWith(hidden)), hidden).toBe(false);
     }
-    expect(await t.say("settings")).toBe("Built-in voice on. Voice rate 1. Voice default. Echo off. Map off.");
+    expect(await t.say("settings")).toBe("Built-in voice off. Voice rate 1. Voice default. Echo off. Map off.");
     expect(await t.say("help north")).toContain("The map of the Disc is divided into squares 20 miles across.");
   });
 });

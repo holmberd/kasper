@@ -1,6 +1,6 @@
 # Discworld Map Reader
 
-A text-only, screen-reader-first map of Discworld MUD. Players move across the whole Disc in 20-mile squares, starting over Ankh-Morpork, by typing directions (`n`, `east`, `sw`), `look`, `world` and `help`. Each square describes its places, terrain, rivers and which way they flow, roads and the town each heads towards, any map edge, and the position (row and column). Every answer is plain text, announced through an ARIA live region and read aloud by the browser's built-in voice (on by default; Escape turns it off for screen reader users).
+A text-only, screen-reader-first map of Discworld MUD. Players move across the whole Disc in 20-mile squares, starting over Ankh-Morpork, by typing directions (`n`, `east`, `sw`), `look`, `world` and `help`. Each square describes its places, terrain, rivers and which way they flow, roads and the town each heads towards, any map edge, and the position (row and column). Every answer is plain text, announced through an ARIA live region and optionally read aloud by the browser's built-in voice for people without a screen reader (off by default; type voice on or press Escape).
 
 Room-by-room walking and place search (`place drum`, exits, `back`, `direction`) still exist in the code and database as the engine's "rooms" mode, tested, but hidden from players: `src/commands/registry.ts` marks those commands `mode: "rooms"`.
 

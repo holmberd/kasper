@@ -22,6 +22,7 @@ describe("grid wording", () => {
           { d: "east", n: "Kings road", to: "Sheepridge" },
           { d: "northeast", n: "Kings road", to: "Sheepridge" },
           { d: "south", k: "trail", u: 1 },
+          { d: "southwest", e: 1 },
         ],
         v: [{ n: "the river Ankh", in: ["east"], out: ["west"] }, { n: "a river", mouth: "the Circle Sea", in: ["north"] }],
         t: [
@@ -39,7 +40,7 @@ describe("grid wording", () => {
       "There is a small settlement here, in the north.",
       "Terrain: mostly plains, some of the Carrack Mountains and some mountains of the Ramtops. The Circle Sea lies to the west. Part of this area is unknown.",
       "Rivers: the river Ankh flows in from the east and out to the west; a river flows in from the north and into the Circle Sea here.",
-      "Roads: Kings road northeast and east towards Sheepridge; a trail south, into unknown parts; west towards Ankh-Morpork.",
+      "Roads: Kings road northeast and east towards Sheepridge; a trail south, into unknown parts; southwest, to a dead end; west towards Ankh-Morpork.",
       "This is the west edge of the map.",
       "Row 100 of 251, column 1 of 292.",
     ]);
@@ -90,6 +91,9 @@ describe("grid navigation", () => {
     const roads = lines.find((l) => l.startsWith("Roads: "))!;
     expect(roads).toContain("east towards Sto-Lat");
     expect(roads).not.toMatch(/miles/);
+    // Every road says where it goes: no bare direction such as "; southwest;".
+    expect(roads).toBe("Roads: northeast and east towards Sto Kerrig; east towards Sto-Lat; southeast towards Nowhere; southwest towards Chirm; northwest towards Beach Hut.");
+    expect(lines[0]).toContain("It is surrounded by a city wall with gates on every side");
     expect(lines.at(-1)).toBe("Row 188 of 251, column 60 of 292.");
     expect(await t.say("where")).toBe(await t.say("l"));
   });

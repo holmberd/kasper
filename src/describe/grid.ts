@@ -82,7 +82,7 @@ function roadsLine(cell: GridCellData): string | null {
   const groups = new Map<string, { label: string; dirs: string[]; tail: string }>();
   for (const r of [...cell.r].sort((a, b) => byCompass(a.d, b.d))) {
     const label = r.n ?? (r.k ? `a ${r.k}` : "");
-    const tail = r.to ? ` towards ${r.to}` : r.u ? ", into unknown parts" : "";
+    const tail = r.to ? ` towards ${r.to}` : r.u ? ", into unknown parts" : r.e ? ", to a dead end" : "";
     const key = `${label}|${tail}`;
     const g = groups.get(key);
     if (g) {

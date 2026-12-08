@@ -129,8 +129,9 @@ export interface GridCellData {
   w?: { n: string; p: number; d?: string }[];
   /** Places in the cell, and where in the cell they are ("centre" or a compass direction). */
   pl?: { n: string; d: string }[];
-  /** Roads crossing the cell's edge: direction, road name, kind (trail, track, path), the first town it reaches, or unknown. */
-  r?: { d: string; n?: string; k?: string; to?: string; u?: 1 }[];
+  /** Roads crossing the cell's edge: direction, road name, kind (trail, track, path), the first town it reaches,
+   *  or u: it runs into unknown land, or e: it ends without reaching a town. */
+  r?: { d: string; n?: string; k?: string; to?: string; u?: 1; e?: 1 }[];
   /** Rivers: name, directions it flows in from and out to, the sea it reaches here, or directions when the flow is unknown. */
   v?: { n: string; in?: string[]; out?: string[]; mouth?: string; runs?: string[] }[];
 }

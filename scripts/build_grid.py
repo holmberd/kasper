@@ -43,6 +43,7 @@ ROAD_SEARCH_LIMIT = 4000  # pixels; a road search that goes further gives up
 PLACE_NAMES = {"the Ramtops": "Lancre"}
 ZONE_REACH = 20  # a town marker this close to a hot zone's label takes its name
 UNNAMED = "a small settlement"
+STUB = 5  # a road that goes fewer pixels than this past a square's edge, to nowhere, is not listed
 
 UNKNOWN, WATER, ROAD, TOWN, TERRAIN, LABEL = range(6)
 KINDS = {"unknown": UNKNOWN, "water": WATER, "road": ROAD, "town": TOWN, "terrain": TERRAIN, "label": LABEL}
@@ -424,7 +425,8 @@ def build(out: sqlite3.Connection, hotzones: list[dict]) -> dict:
 
     def follow_road(starts: list[int], box: tuple[int, int, int, int], skip: set[int]) -> tuple[str | None, int | None, bool]:
         """Search outward along the road from `starts` (outside the cell) to the first place that is
-        not one of this cell's own places (`skip`)."""
+        not one of this cell's own places (`skip`). Returns (place, steps, False) when one is found,
+        else (None, road pixels explored, whether it ran into unknown land or off the map)."""
         bx0, by0, bx1, by1 = box
         seen = set(starts)
         dq = collections.deque((s, 1) for s in starts)
@@ -454,7 +456,7 @@ def build(out: sqlite3.Connection, hotzones: list[dict]) -> dict:
                     dq.append((n, d + 1))
             if fx in (0, w - 1) or fy in (0, h - 1):
                 touched_unknown = True
-        return None, None, touched_unknown
+        return None, len(seen), touched_unknown
 
     # 5. Cells.
     cols = math.ceil((w - ORIGIN_X) / CELL)
@@ -565,7 +567,9 @@ def build(out: sqlite3.Connection, hotzones: list[dict]) -> dict:
                     starts = sorted({o for p in g for o in p[2]})
                     titles = collections.Counter(road_title.get(p[1] * w + p[0]) for p in g)
                     name, kw = road_label(titles.most_common(1)[0][0])
-                    to, miles, unk = follow_road(starts, (cx0, cy0, cx1, cy1), skip)
+                    to, steps, unk = follow_road(starts, (cx0, cy0, cx1, cy1), skip)
+                    if not to and not unk and steps < STUB:
+                        continue  # a stub poking a few pixels past the edge, such as a quay into the sea
                     item = {"d": compass(gx - ccx, gy - ccy)}
                     if name:
                         item["n"] = name
@@ -575,6 +579,8 @@ def build(out: sqlite3.Connection, hotzones: list[dict]) -> dict:
                         item["to"] = to
                     elif unk:
                         item["u"] = 1
+                    else:
+                        item["e"] = 1  # the road ends without reaching a town
                     rs.append(item)
                 if rs:
                     data["r"] = rs

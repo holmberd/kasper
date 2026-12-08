@@ -7,9 +7,10 @@
  * Keys are the place names the grid uses (Quow's hot zones, scripts/grid/places.json).
  */
 export const PLACE_DESCRIPTIONS: Readonly<Record<string, string>> = {
-  // domain (~Am): twin cities, bridges, commerce centre for the Sto Plains and the Circle Sea
+  // domain (~Am): twin cities, bridges, commerce centre for the Sto Plains and the Circle Sea.
+  // quow: the city gates on Endless Street, inside the wall; sides from their positions on the city map.
   "Ankh-Morpork":
-    "The biggest city on the Disc: really two cities, proud Ankh and pestilential Morpork, joined by many bridges over the river Ankh. It is the centre of trade for the Sto Plains and the Circle Sea.",
+    "The biggest city on the Disc: really two cities, proud Ankh and pestilential Morpork, joined by many bridges over the river Ankh. It is surrounded by a city wall with gates on every side, among them the Deosil Gate to the north, the Hubwards Gate to the southeast and the Widdershins Gate to the south. It is the centre of trade for the Sto Plains and the Circle Sea.",
   // quow: Sto-Lat's maps are the Academy of Artificers, the Cabbage Warehouse and the Sto-Lat Sewers
   "Sto-Lat": "The nearest town to Ankh-Morpork, on the Sto Plains. It has the Academy of Artificers, a cabbage warehouse and sewers.",
   // world

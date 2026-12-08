@@ -76,7 +76,10 @@ describe("grid navigation", () => {
     expect(replyText(t.engine.welcome()).split("\n")).toEqual([
       "Welcome, this is a map of Discworld.",
       "Type a command and press Enter. Type repeat to hear the last answer again.",
-      "Type help for commands, world for an overview of the Disc, look to see the current location starting over Ankh-Morpork, or a direction such as north to move across the map.",
+      "Type help for commands.",
+      "Type world, for an overview of the Disc.",
+      "Type look, to hear where you are, starting over Ankh-Morpork.",
+      "Type a direction, such as north, to move across the map.",
     ]);
   });
 

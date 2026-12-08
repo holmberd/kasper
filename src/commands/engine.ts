@@ -134,14 +134,21 @@ export class Engine {
   }
 
   welcome(): Reply {
+    // One "Type <command>" per line, so listeners can tell which word is the command;
+    // the comma after world and look gives a small pause after it.
     const start =
       this.mode === "grid"
-        ? "Type help for commands, world for an overview of the Disc, look to see the current location starting over Ankh-Morpork, or a direction such as north to move across the map."
-        : "Type help for commands, world for an overview of the Disc, or place followed by a name to find somewhere, for example: place drum.";
+        ? [
+            "Type help for commands.",
+            "Type world, for an overview of the Disc.",
+            "Type look, to hear where you are, starting over Ankh-Morpork.",
+            "Type a direction, such as north, to move across the map.",
+          ]
+        : ["Type help for commands, world for an overview of the Disc, or place followed by a name to find somewhere, for example: place drum."];
     return this.reply("Welcome", [
       p("Welcome, this is a map of Discworld."),
       p("Type a command and press Enter. Type repeat to hear the last answer again."),
-      p(start),
+      ...start.map(p),
     ]);
   }
 

@@ -37,7 +37,7 @@ async function expectNoAxeViolations(page: Page): Promise<void> {
 test("keyboard journey across the grid: look and move", async ({ page }) => {
   await ready(page);
   await expect(page.getByLabel("Input", { exact: true })).toBeFocused();
-  await expect(page.locator("#latest")).toContainText("look to see the current location starting over Ankh-Morpork, or a direction such as north to move across the map.");
+  await expect(page.locator("#latest")).toContainText("Type look, to hear where you are, starting over Ankh-Morpork.");
   await run(page, "help", "Type a command and press Enter.");
   const am = (await run(page, "look", /^Ankh-Morpork is here\./)).split("\n");
   expect(am).toContain("River: the river Ankh flows in from the east and out to the west.");

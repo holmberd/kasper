@@ -5,7 +5,7 @@ const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 async function ready(page: Page): Promise<void> {
   await page.goto("./");
-  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
 }
 
 /** Type a command like a player, wait for its answer, and return what the screen reader was given. */
@@ -37,7 +37,7 @@ async function expectNoAxeViolations(page: Page): Promise<void> {
 test("keyboard journey across the grid: look and move", async ({ page }) => {
   await ready(page);
   await expect(page.getByLabel("Input", { exact: true })).toBeFocused();
-  await expect(page.locator("#latest")).toContainText("or a direction such as north to move across the map, starting over Ankh-Morpork.");
+  await expect(page.locator("#latest")).toContainText("look to see the current location starting over Ankh-Morpork, or a direction such as north to move across the map.");
   await run(page, "help", "Type a command and press Enter.");
   const am = (await run(page, "look", /^Ankh-Morpork is here\./)).split("\n");
   expect(am).toContain("River: the river Ankh flows in from the east and out to the west.");
@@ -47,6 +47,8 @@ test("keyboard journey across the grid: look and move", async ({ page }) => {
   await run(page, "w", "column 61 of 292");
   await run(page, "west", /^Ankh-Morpork is here\./);
   await run(page, "where", "Row 188 of 251, column 60 of 292.");
+  await run(page, "east 2", /^You move 2 squares east\.\nSto-Lat is here\./);
+  await run(page, "w 2", "Row 188 of 251, column 60 of 292.");
   // Room search is hidden on the grid.
   await run(page, "place drum", "I don't know the command place drum.");
   // Only the latest answer is on the page; there is no History section.
@@ -72,7 +74,7 @@ test("output is above the input box, which sits at the bottom with no visible la
   const input = page.getByRole("combobox", { name: "Input", exact: true });
   await expect(input).toBeFocused();
   const output = page.getByRole("region", { name: "Output", exact: true });
-  await expect(output).toContainText("Welcome, this is a text map");
+  await expect(output).toContainText("Welcome, this is a map of Discworld");
   // No description: screen readers would repeat it every time the input box gets focus.
   await expect(input).toHaveAccessibleDescription("");
   // The label is for screen readers only.
@@ -106,7 +108,8 @@ test("dictation-style input works", async ({ page }) => {
   await run(page, "West.", "Ankh-Morpork is here.");
   await run(page, "Look.", "Ankh-Morpork is here.");
   await run(page, "nrth", "Did you mean north?");
-  await run(page, "Go north.", "Did you mean north?");
+  await run(page, "Go north.", "Row 187 of 251, column 60 of 292.");
+  await run(page, "Go 188 62.", /^You go to row 188, column 62\.\nSto-Lat is here\./);
 });
 
 test("up and down arrows recall commands and announce them", async ({ page }) => {
@@ -154,7 +157,6 @@ test("earlier commands are offered as suggestions on the input box", async ({ pa
 
 test("the voice starts on, and Escape turns it off and on", async ({ page }) => {
   await ready(page);
-  await expect(page.locator("#latest")).toContainText("The built-in voice is on. Disable it by typing voice off. Type help voice for more voice commands.");
   const input = page.getByLabel("Input", { exact: true });
   const announcer = page.locator("#announcer");
   await run(page, "settings", "Built-in voice on");
@@ -166,7 +168,8 @@ test("the voice starts on, and Escape turns it off and on", async ({ page }) => 
   await run(page, "voice off", "Voice off");
   // The choice is remembered.
   await page.reload();
-  await expect(page.locator("#latest")).toContainText("The built-in voice is off. Enable it by typing voice on. Type help voice for more voice commands.", { timeout: 30_000 });
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
+  await run(page, "settings", "Built-in voice off");
 });
 
 test("the built-in voice says Voice off before it goes quiet", async ({ page }) => {
@@ -224,7 +227,7 @@ test("map on shows a picture of the squares around you, which follows you and is
   if (info.project.name === "desktop") await page.screenshot({ path: "test-results/map-on.png" });
   // Remembered after a reload, and hidden again with map off.
   await page.reload();
-  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
   await expect(figure).toBeVisible();
   await run(page, "map off", "Map off.");
   await expect(figure).toBeHidden();
@@ -232,7 +235,7 @@ test("map on shows a picture of the squares around you, which follows you and is
 
 test("a room link does not open room navigation, which is hidden", async ({ page }) => {
   await page.goto("./#room=801621fc9307a20a40cb01f59c9f97590d685ad5");
-  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
   await expect(page.locator("#latest")).not.toContainText("western part of the Mended Drum");
 });
 
@@ -240,7 +243,7 @@ test("no horizontal scrolling at 320px wide", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await ready(page);
   await run(page, "look", "Ankh-Morpork is here.");
-  await run(page, "help north", "A direction: Move one square across the map of the Disc.");
+  await run(page, "help north", "A direction: Move across the map of the Disc, one square or several.");
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const box = await page.getByLabel("Input", { exact: true }).boundingBox();
@@ -262,7 +265,7 @@ test("world page has the world overview, and passes axe", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Overview of the Discworld" })).toBeVisible();
   await expect(page.locator("main p").first()).toHaveText("You are looking at a map of the Discworld.");
   await expect(page.getByRole("link")).toHaveCount(0);
-  await expect(page.getByText("lies the continent of Fourecks.")).toBeVisible();
+  await expect(page.getByText("with Bes Pelargic, capital of the Agatean Empire.")).toBeVisible();
   await expectNoAxeViolations(page);
 });
 
@@ -271,10 +274,10 @@ test("works offline after the first visit", async ({ page, context }, info) => {
   await ready(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
-  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator("#latest")).toContainText("Welcome, this is a text map", { timeout: 30_000 });
+  await expect(page.locator("#latest")).toContainText("Welcome, this is a map of Discworld", { timeout: 30_000 });
   await run(page, "look", "Ankh-Morpork is here.");
   await run(page, "e", "column 61 of 292");
 });

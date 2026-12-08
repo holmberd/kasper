@@ -12,7 +12,20 @@ export interface OverviewSection {
   paragraphs: string[];
 }
 
+/** What `world` says (and world.html shows): a brief overview of the map. The longer text is WORLD_FULL. */
 export const WORLD_SUMMARY: string[] = [
+  "You are looking at a map of the Discworld.",
+  "At its centre, deep in the Ramtop Mountains, is the Hub. West of the Hub, the known lands surround the Circle Sea, which opens to the north into the Rim Ocean.",
+  "Ankh-Morpork, the biggest city, is on the east shore of the Circle Sea. East of it lie the farmland of the Sto Plains, then the Ramtops, home of Lancre, with Uberwald to the south of them.",
+  "Across the Circle Sea to the west are the hot Klatchian lands: Al Khali, Djelibeybi and Ephebe on the coast, with deserts inland. South of the sea is a green country of forests, rivers and small villages.",
+  "Beyond the Ramtops, ice fields reach the Widdershins Ocean. Far to the northeast, across the Turnwise Ocean, is the Counterweight Continent, with Bes Pelargic, capital of the Agatean Empire.",
+];
+
+/**
+ * The longer world description, kept as written with the user (2026-12-08) when `world` was shortened.
+ * Not used by the app at the moment.
+ */
+export const WORLD_FULL: string[] = [
   "You are looking at a map of the Discworld.",
   "The map shows the oceans, rivers, mountains, roads and open country between towns and villages. Each room on it is roughly a mile across.",
   "At the edge of the map, the seas pour over the Rim in a waterfall that never ends, falling forever into the stars. Nearer in, land takes shape.",

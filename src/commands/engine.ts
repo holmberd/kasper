@@ -12,7 +12,7 @@ import type {
 import {
   compass, headingForPath, summarisePath, worldDistanceWords,
 } from "../describe/bearing";
-import { COMPASS_WORDS, capitalise, expandExit, joinAnd, plural } from "../describe/directions";
+import { COMPASS_WORDS, capitalise, expandExit, joinAnd, parseNumberWords, plural } from "../describe/directions";
 import { GRID_STEPS, blockedLine, cellLines, gridDirection, positionLine } from "../describe/grid";
 import { mapPosition } from "../describe/location";
 import { roomBlock, typeLine } from "../describe/room";
@@ -79,6 +79,9 @@ interface Results {
 const p = (text: string): Block => ({ kind: "p", text });
 const list = (items: string[]): Block => ({ kind: "list", items });
 
+/** The furthest one move command goes: more than the map is wide. */
+const MAX_STEPS = 300;
+
 export class Engine {
   private current: Room | null = null;
   private exits: Exit[] = [];
@@ -133,15 +136,10 @@ export class Engine {
   welcome(): Reply {
     const start =
       this.mode === "grid"
-        ? "Type help for commands, world for an overview of the Disc, or a direction such as north to move across the map, starting over Ankh-Morpork."
+        ? "Type help for commands, world for an overview of the Disc, look to see the current location starting over Ankh-Morpork, or a direction such as north to move across the map."
         : "Type help for commands, world for an overview of the Disc, or place followed by a name to find somewhere, for example: place drum.";
     return this.reply("Welcome", [
-      p("Welcome, this is a text map of Discworld MUD."),
-      p(
-        this.settings.voice.enabled
-          ? "The built-in voice is on. Disable it by typing voice off. Type help voice for more voice commands."
-          : "The built-in voice is off. Enable it by typing voice on. Type help voice for more voice commands.",
-      ),
+      p("Welcome, this is a map of Discworld."),
       p("Type a command and press Enter. Type repeat to hear the last answer again."),
       p(start),
     ]);
@@ -201,7 +199,9 @@ export class Engine {
     move: (a, h) => this.exitOrResult(a, h),
     back: (_a, h) => this.back(h),
     look: (_a, h) => this.look(h),
-    step: (_a, h) => this.step(h),
+    step: (a, h) => this.step(a, h),
+    goto: (a, h) => this.goToSquare(a, h),
+    home: (_a, h) => this.goHome(h),
     survey: (_a, h) => this.survey(h),
     map: (a, h) => this.mapPicture(a, h),
     describe: (_a, h) => this.describe(h),
@@ -423,20 +423,73 @@ export class Engine {
   }
 
   /** Move one square; the direction is the word typed ("n", "northeast"). */
-  private async step(heading: string): Promise<Reply> {
+  /**
+   * Move one or more squares ("e", "east 5", "east five"); the direction is the word typed.
+   * A long move stops at the edge of the map and says how far it got. Only the last square is described.
+   */
+  private async step(args: string, heading: string, word = heading.split(" ")[0]): Promise<Reply> {
     const g = this.grid;
     if (!g) return this.noGrid(heading);
-    const dir = gridDirection(heading.split(" ")[0]);
+    const dir = gridDirection(word);
     if (!dir) return this.reply(heading, [p("Type a direction, such as north or ne.")]);
+    const count = args ? parseNumberWords(args) : 1;
+    if (count === null || count < 1 || count > MAX_STEPS) {
+      return this.reply(heading, [p(`Type a direction and a number of squares from 1 to ${MAX_STEPS}, for example ${dir} 5.`)]);
+    }
     const [dc, dr] = GRID_STEPS[dir];
-    const col = this.cell.col + dc;
-    const row = this.cell.row + dr;
-    if (col < 1 || col > g.cols || row < 1 || row > g.rows) {
-      const { col: c, row: r } = this.cell;
-      return this.reply(heading, [p(blockedLine(dir, c, r, g)), p(positionLine(c, r, g))]);
+    let moved = 0;
+    while (moved < count) {
+      const col = this.cell.col + dc;
+      const row = this.cell.row + dr;
+      if (col < 1 || col > g.cols || row < 1 || row > g.rows) break;
+      this.cell = { col, row };
+      moved++;
+    }
+    const { col, row } = this.cell;
+    if (moved === 0) return this.reply(heading, [p(blockedLine(dir, col, row, g)), p(positionLine(col, row, g))]);
+    const lines = cellLines(await this.store.gridCell(col, row), col, row, g).map(p);
+    if (count === 1) return this.reply(heading, lines);
+    const summary = moved === count ? `You move ${plural(moved, "square")} ${dir}.` : `You move ${moved} of ${count} squares ${dir}, to the edge of the map.`;
+    return this.reply(heading, [p(summary), ...lines]);
+  }
+
+  /**
+   * go <row> <column> (also "go row 188 column 60", "go column 60 row 188").
+   * "go north" and "go east 5" move instead.
+   */
+  private async goToSquare(args: string, heading: string): Promise<Reply> {
+    const g = this.grid;
+    if (!g) return this.noGrid(heading);
+    const a = args.trim();
+    const [first, ...rest] = a.split(" ");
+    if (gridDirection(first ?? "")) return this.step(rest.join(" "), heading, first);
+    const usage = `Type go, a row and a column, for example go ${g.startRow} ${g.startCol}. Rows go from 1 to ${g.rows} and columns from 1 to ${g.cols}.`;
+    let row: number | null = null;
+    let col: number | null = null;
+    const labelled = a.match(/^(row|column|col)\s+(\S+)\s+(row|column|col)\s+(\S+)$/);
+    if (labelled && (labelled[1] === "row") !== (labelled[3] === "row")) {
+      const [x, y] = [parseNumberWords(labelled[2]), parseNumberWords(labelled[4])];
+      [row, col] = labelled[1] === "row" ? [x, y] : [y, x];
+    } else {
+      const plain = a.match(/^(\S+)\s+(\S+)$/);
+      if (plain) [row, col] = [parseNumberWords(plain[1]), parseNumberWords(plain[2])];
+    }
+    if (row === null || col === null) return this.reply(heading, [p(usage)]);
+    if (row < 1 || row > g.rows || col < 1 || col > g.cols) {
+      return this.reply(heading, [p(`There is no row ${row}, column ${col}. ${usage}`)]);
     }
     this.cell = { col, row };
-    return this.survey(heading);
+    const lines = cellLines(await this.store.gridCell(col, row), col, row, g).map(p);
+    return this.reply(heading, [p(`You go to row ${row}, column ${col}.`), ...lines]);
+  }
+
+  /** home: back to the starting square. */
+  private async goHome(heading: string): Promise<Reply> {
+    const g = this.grid;
+    if (!g) return this.noGrid(heading);
+    this.cell = { col: g.startCol, row: g.startRow };
+    const lines = cellLines(await this.store.gridCell(g.startCol, g.startRow), g.startCol, g.startRow, g).map(p);
+    return this.reply(heading, [p("You go back to the start."), ...lines]);
   }
 
   /** map on / map off: the picture for sighted helpers (drawn by the page, src/ui/map-view.ts). */

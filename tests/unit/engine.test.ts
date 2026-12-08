@@ -261,8 +261,7 @@ describe("help", () => {
   it("has general help, topics, per-command help and the command list", async () => {
     expect(await t.say("help")).not.toContain("This is a text map");
     expect(replyText(t.engine.welcome()).split("\n")).toEqual([
-      "Welcome, this is a text map of Discworld MUD.",
-      "The built-in voice is on. Disable it by typing voice off. Type help voice for more voice commands.",
+      "Welcome, this is a map of Discworld.",
       "Type a command and press Enter. Type repeat to hear the last answer again.",
       "Type help for commands, world for an overview of the Disc, or place followed by a name to find somewhere, for example: place drum.",
     ]);

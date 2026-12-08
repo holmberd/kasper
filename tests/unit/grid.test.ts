@@ -72,10 +72,12 @@ describe("grid navigation", () => {
     t = await makeEngine("grid");
   });
 
-  it("welcomes with directions instead of place", () => {
-    expect(replyText(t.engine.welcome())).toContain(
-      "or a direction such as north to move across the map, starting over Ankh-Morpork.",
-    );
+  it("welcomes with look and directions instead of place", () => {
+    expect(replyText(t.engine.welcome()).split("\n")).toEqual([
+      "Welcome, this is a map of Discworld.",
+      "Type a command and press Enter. Type repeat to hear the last answer again.",
+      "Type help for commands, world for an overview of the Disc, look to see the current location starting over Ankh-Morpork, or a direction such as north to move across the map.",
+    ]);
   });
 
   it("starts over Ankh-Morpork and describes it", async () => {
@@ -114,17 +116,66 @@ describe("grid navigation", () => {
     expect(t.engine.gridCell).toEqual({ col: 60, row: 188 });
   });
 
+  it("moves several squares at once, saying how far, and stops at the edge", async () => {
+    const two = (await t.say("e 2")).split("\n");
+    expect(two[0]).toBe("You move 2 squares east.");
+    expect(two[1]).toMatch(/^Sto-Lat is here\./);
+    expect(two.at(-1)).toBe("Row 188 of 251, column 62 of 292.");
+    expect((await t.say("West two.")).split("\n")[0]).toBe("You move 2 squares west.");
+    expect(t.engine.gridCell).toEqual({ col: 60, row: 188 });
+    const far = (await t.say("west 100")).split("\n");
+    expect(far[0]).toBe("You move 59 of 100 squares west, to the edge of the map.");
+    expect(far.slice(-2)).toEqual(["This is the west edge of the map.", "Row 188 of 251, column 1 of 292."]);
+    expect(await t.say("w 3")).toBe("You can't go further west: this is the west edge of the map.\nRow 188 of 251, column 1 of 292.");
+    await t.say("e 59");
+    expect(t.engine.gridCell).toEqual({ col: 60, row: 188 });
+    for (const bad of ["e 0", "e 301", "e lots"]) {
+      expect(await t.say(bad), bad).toMatch(/^Type a direction and a number of squares from 1 to 300, for example east 5\./);
+    }
+    expect(t.engine.gridCell).toEqual({ col: 60, row: 188 });
+  });
+
+  it("goes straight to a row and column, and go with a direction moves", async () => {
+    const lines = (await t.say("go 100 200")).split("\n");
+    expect(lines[0]).toBe("You go to row 100, column 200.");
+    expect(lines.at(-1)).toBe("Row 100 of 251, column 200 of 292.");
+    expect((await t.say("go row 188 column 62")).split("\n")[1]).toMatch(/^Sto-Lat is here\./);
+    expect((await t.say("Go column 60 row 188.")).split("\n")[1]).toMatch(/^Ankh-Morpork is here\./);
+    expect((await t.say("jump to 3 3")).split("\n").slice(1)).toEqual(["Unknown.", "Row 3 of 251, column 3 of 292."]);
+    expect(await t.say("go 252 1")).toBe(
+      "There is no row 252, column 1. Type go, a row and a column, for example go 188 60. Rows go from 1 to 251 and columns from 1 to 292.",
+    );
+    expect(await t.say("go somewhere")).toMatch(/^Type go, a row and a column, for example go 188 60\./);
+    expect(t.engine.gridCell).toEqual({ col: 3, row: 3 });
+    await t.say("go 188 60");
+    expect((await t.say("go east 2")).split("\n")[0]).toBe("You move 2 squares east.");
+    expect((await t.say("go west")).split("\n").at(-1)).toBe("Row 188 of 251, column 61 of 292.");
+    await t.say("w");
+    expect(t.engine.gridCell).toEqual({ col: 60, row: 188 });
+  });
+
+  it("goes home to the starting square from anywhere", async () => {
+    await t.say("go 3 3");
+    const lines = (await t.say("home")).split("\n");
+    expect(lines[0]).toBe("You go back to the start.");
+    expect(lines[1]).toMatch(/^Ankh-Morpork is here\./);
+    expect(lines.at(-1)).toBe("Row 188 of 251, column 60 of 292.");
+    await t.say("e 4");
+    expect((await t.say("Go home.")).split("\n")[0]).toBe("You go back to the start.");
+    expect(t.engine.gridCell).toEqual({ col: 60, row: 188 });
+    expect(await t.say("help home")).toContain("Home: Go back to the starting square, over Ankh-Morpork.");
+  });
+
   it("hides the room commands", async () => {
     for (const c of ["place drum", "exits", "back", "describe", "direction ephebe", "regions", "page size 5", "3"]) {
       expect(await t.say(c), c).toMatch(/^I don't know the command /);
     }
-    expect(await t.say("go north")).toContain("Did you mean north?");
     expect(await t.say("help place")).toBe("There is no help for place. Type help for the list of commands.");
   });
 
   it("lists only grid commands in help and settings", async () => {
     const help = await t.say("help");
-    expect(help).toContain("a direction: Move one square across the map of the Disc.");
+    expect(help).toContain("a direction: Move across the map of the Disc, one square or several.");
     expect(help).toContain("look: Describe the square you are on.");
     const lines = help.split("\n");
     for (const hidden of ["place:", "exits:", "regions:", "direction:", "page size:", "back:", "describe:"]) {

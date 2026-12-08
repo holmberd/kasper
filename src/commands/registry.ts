@@ -208,12 +208,12 @@ export const COMMANDS = [
     summary: "Move one square across the map of the Disc.",
     details: [
       "The map of the Disc is divided into squares 20 miles across. You start over Ankh-Morpork.",
-      "Each move describes the new square: towns and cities with a brief description, roads and the town each leads to, rivers, terrain, then your position. Row 1 is the north edge and column 1 the west edge.",
+      "Each move describes the new square: towns and cities with a brief description, terrain, rivers, roads and the town each leads to, then your position. Row 1 is the north edge and column 1 the west edge.",
       "Parts of the map that have not been mapped are unknown. You can still move across them.",
       "At the edge of the map you stay where you are, and hear which edge it is.",
     ],
     examples: [
-      { input: "e", reply: "Sto-Lat is here. The nearest town to Ankh-Morpork, on the Sto Plains. ... Roads: east towards a small settlement; west towards Ankh-Morpork. Terrain: mostly plains. Row 188 of 251, column 62 of 292." },
+      { input: "e", reply: "Sto-Lat is here. The nearest town to Ankh-Morpork, on the Sto Plains. ... Terrain: mostly plains. Roads: east towards Sto Kerrig; west towards Ankh-Morpork. Row 188 of 251, column 62 of 292." },
       { input: "nw", reply: "Moves one square northwest and describes it." },
     ],
     seeAlso: ["survey", "world"],
@@ -226,11 +226,11 @@ export const COMMANDS = [
     syntax: "look",
     summary: "Describe the square you are on.",
     details: [
-      "Towns and cities first, each with a brief description, then roads and the first town each leads to, then rivers and which way they flow, then terrain and water.",
+      "Towns and cities first, each with a brief description, then terrain and water, then rivers and which way they flow, then roads and the first town each leads to.",
       "Then whether this is an edge of the map, and last your position: row and column, out of the total.",
     ],
     examples: [
-      { input: "look", reply: "Ankh-Morpork is here. The biggest city on the Disc: ... Roads: ... The river Ankh flows in from the east and out to the west. Terrain: mostly cabbage fields. Row 188 of 251, column 60 of 292." },
+      { input: "look", reply: "Ankh-Morpork is here. The biggest city on the Disc: ... Terrain: mostly cabbage fields. River: the river Ankh flows in from the east and out to the west. Roads: ... Row 188 of 251, column 60 of 292." },
     ],
     seeAlso: ["step"],
   },

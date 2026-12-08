@@ -1,6 +1,6 @@
 /**
  * Plain-text description of one whole-Disc grid cell (scripts/build_grid.py stores the data).
- * Order: places, roads, rivers, terrain and water, map edge, then the position line last.
+ * Order: places, terrain and water, rivers, roads, map edge, then the position line last.
  */
 import { PLACE_DESCRIPTIONS } from "../content/places";
 import type { GridCellData, GridInfo } from "../data/types";
@@ -93,24 +93,44 @@ function roadsLine(cell: GridCellData): string | null {
   return `${parts.length === 1 && cell.r.length === 1 ? "Road" : "Roads"}: ${parts.join("; ")}.`;
 }
 
-function riverSentence(v: NonNullable<GridCellData["v"]>[number]): string {
-  const name = capitalise(v.n);
+function riverPhrase(v: NonNullable<GridCellData["v"]>[number]): string {
+  const name = v.n;
   const from = v.in?.length ? `the ${joinAnd([...new Set(v.in)].sort(byCompass))}` : "";
-  if (v.mouth) return from ? `${name} flows in from ${from} and into ${v.mouth} here.` : `${name} reaches ${v.mouth} here.`;
+  if (v.mouth) return from ? `${name} flows in from ${from} and into ${v.mouth} here` : `${name} reaches ${v.mouth} here`;
   if (v.out?.length) {
     const to = `the ${joinAnd([...new Set(v.out)].sort(byCompass))}`;
-    return from ? `${name} flows in from ${from} and out to ${to}.` : `${name} flows out to ${to}.`;
+    return from ? `${name} flows in from ${from} and out to ${to}` : `${name} flows out to ${to}`;
   }
-  return `${name} runs off to the ${joinAnd([...new Set(v.runs ?? [])].sort(byCompass))}.`;
+  return `${name} runs off to the ${joinAnd([...new Set(v.runs ?? [])].sort(byCompass))}`;
+}
+
+/** "River: the river Ankh flows in from the east and out to the west." Several are separated by semicolons. */
+function riversLine(cell: GridCellData): string | null {
+  if (!cell.v?.length) return null;
+  return `${cell.v.length === 1 ? "River" : "Rivers"}: ${cell.v.map(riverPhrase).join("; ")}.`;
+}
+
+/**
+ * A named area with its terrain, without brackets (screen readers announce them):
+ * "the Carrack Mountains" when the name already says what it is, else "mountains of the Ramtops".
+ */
+function areaTerrain(area: string, terrain: string): string {
+  const name = area.toLowerCase();
+  const said = terrain
+    .toLowerCase()
+    .split(" ")
+    .some((w) => w.length > 3 && !["range", "hilly"].includes(w) && name.includes(w.replace(/s$/, "")));
+  return said || name === terrain.toLowerCase() ? area : `${terrain} of ${area}`;
 }
 
 function terrainLine(cell: GridCellData): string | null {
   const sentences: string[] = [];
   if (cell.t?.length) {
     const items = cell.t.map((t, i) => {
-      const what = t.a ? (t.a.toLowerCase() === t.n.toLowerCase() ? t.a : `${t.a} (${t.n})`) : t.n;
+      const what = t.a ? areaTerrain(t.a, t.n) : t.n;
       if (i === 0) return t.p >= 60 ? `mostly ${what}` : what;
-      return t.p < 30 ? `some ${what}` : what;
+      if (t.p >= 30) return what;
+      return what.startsWith("the ") ? `some of ${what}` : `some ${what}`;
     });
     sentences.push(`Terrain: ${joinAnd(items)}.`);
   }
@@ -128,11 +148,12 @@ export function cellLines(cell: GridCellData | null, col: number, row: number, i
   if (!cell) lines.push("Unknown.");
   else {
     lines.push(...placeLines(cell));
-    const roads = roadsLine(cell);
-    if (roads) lines.push(roads);
-    if (cell.v?.length) lines.push(cell.v.map(riverSentence).join(" "));
     const t = terrainLine(cell);
     if (t) lines.push(t);
+    const rivers = riversLine(cell);
+    if (rivers) lines.push(rivers);
+    const roads = roadsLine(cell);
+    if (roads) lines.push(roads);
     if (lines.length === 0) lines.push("Nothing is recorded here.");
   }
   const edge = edgeLine(col, row, info);

@@ -40,7 +40,7 @@ test("keyboard journey across the grid: look and move", async ({ page }) => {
   await expect(page.locator("#latest")).toContainText("or a direction such as north to move across the map, starting over Ankh-Morpork.");
   await run(page, "help", "Type a command and press Enter.");
   const am = (await run(page, "look", /^Ankh-Morpork is here\./)).split("\n");
-  expect(am).toContain("The river Ankh flows in from the east and out to the west.");
+  expect(am).toContain("River: the river Ankh flows in from the east and out to the west.");
   expect(am.at(-1)).toBe("Row 188 of 251, column 60 of 292.");
   await run(page, "e", "Row 188 of 251, column 61 of 292.");
   await run(page, "east", /^Sto-Lat is here\./);

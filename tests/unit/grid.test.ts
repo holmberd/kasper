@@ -13,7 +13,7 @@ describe("grid wording", () => {
     expect(gridDirection("up")).toBeNull();
   });
 
-  it("orders a cell: places, roads, rivers, terrain, edge, position last", () => {
+  it("orders a cell: places, terrain, rivers, roads, edge, position last", () => {
     const lines = cellLines(
       {
         pl: [{ n: "Sto-Lat", d: "centre" }, { n: "a small settlement", d: "north" }],
@@ -24,7 +24,11 @@ describe("grid wording", () => {
           { d: "south", k: "trail", u: 1 },
         ],
         v: [{ n: "the river Ankh", in: ["east"], out: ["west"] }, { n: "a river", mouth: "the Circle Sea", in: ["north"] }],
-        t: [{ n: "plains", p: 70 }, { n: "hilly mountain range", p: 12, a: "the Carrack Mountains" }],
+        t: [
+          { n: "plains", p: 70 },
+          { n: "hilly mountain range", p: 12, a: "the Carrack Mountains" },
+          { n: "mountains", p: 8, a: "the Ramtops" },
+        ],
         w: [{ n: "the Circle Sea", p: 10, d: "west" }],
         u: 25,
       },
@@ -33,9 +37,9 @@ describe("grid wording", () => {
     expect(lines).toEqual([
       "Sto-Lat is here. The nearest town to Ankh-Morpork, on the Sto Plains. It has the Academy of Artificers, a cabbage warehouse and sewers.",
       "There is a small settlement here, in the north.",
+      "Terrain: mostly plains, some of the Carrack Mountains and some mountains of the Ramtops. The Circle Sea lies to the west. Part of this area is unknown.",
+      "Rivers: the river Ankh flows in from the east and out to the west; a river flows in from the north and into the Circle Sea here.",
       "Roads: Kings road northeast and east towards Sheepridge; a trail south, into unknown parts; west towards Ankh-Morpork.",
-      "The river Ankh flows in from the east and out to the west. A river flows in from the north and into the Circle Sea here.",
-      "Terrain: mostly plains and some the Carrack Mountains (hilly mountain range). The Circle Sea lies to the west. Part of this area is unknown.",
       "This is the west edge of the map.",
       "Row 100 of 251, column 1 of 292.",
     ]);
@@ -77,7 +81,7 @@ describe("grid navigation", () => {
   it("starts over Ankh-Morpork and describes it", async () => {
     const lines = (await t.say("look")).split("\n");
     expect(lines[0]).toMatch(/^Ankh-Morpork is here\. The biggest city on the Disc: /);
-    expect(lines).toContain("The river Ankh flows in from the east and out to the west.");
+    expect(lines).toContain("River: the river Ankh flows in from the east and out to the west.");
     const roads = lines.find((l) => l.startsWith("Roads: "))!;
     expect(roads).toContain("east towards Sto-Lat");
     expect(roads).not.toMatch(/miles/);

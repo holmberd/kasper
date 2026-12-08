@@ -355,11 +355,12 @@ def main() -> int:
 
     # The whole-Disc grid (scripts/build_grid.py): cells of Quow's terrain map, for grid navigation.
     import build_grid
-    build_grid.build(out, hotzones)
+    grid = build_grid.build(out, hotzones)
 
     counts = {t: out.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
               for t in ("rooms", "exits", "shops", "maps", "place_aliases", "landmarks",
-                        "map_parts", "region_groups", "map_world_anchor", "grid_cells")}
+                        "map_parts", "region_groups", "map_world_anchor")}
+    counts["grid_cells"] = grid["cells"]
     out.execute("INSERT INTO meta VALUES ('counts', ?)", (json.dumps(counts),))
     out.commit()
     out.execute("VACUUM")
@@ -380,7 +381,8 @@ def main() -> int:
             old.unlink()
     (OUT_DIR / map_name).write_bytes(map_bytes)
     (OUT_DIR / "manifest.json").write_text(json.dumps(
-        {"db": final.name, "version": digest, "bytes": final.stat().st_size, "map": map_name, "counts": counts},
+        {"db": final.name, "version": digest, "bytes": final.stat().st_size, "map": map_name,
+         "grid": grid["file"], "gridBytes": grid["bytes"], "counts": counts},
         indent=2) + "\n")
 
     # --- sanity checks -----------------------------------------------------------

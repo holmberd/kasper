@@ -3,6 +3,7 @@
  * drawn over it and the current square outlined. For sighted helpers; the answers say the same in
  * words. A canvas with role="img" and a label, never focusable, so the input box stays the only control.
  */
+import { fetchManifest } from "../data/grid-data";
 import type { GridInfo } from "../data/types";
 
 /** Squares shown either side of the current one. */
@@ -18,16 +19,8 @@ export interface GridView {
 }
 
 async function mapFileName(): Promise<string | null> {
-  const url = new URL("data/manifest.json", document.baseURI).href;
   try {
-    const res = await fetch(url, { cache: "no-cache" });
-    if (res.ok) return ((await res.json()) as { map?: string }).map ?? null;
-  } catch {
-    // Offline: the database worker keeps a copy of the manifest in the Cache API (secure pages only).
-  }
-  try {
-    const hit = typeof caches !== "undefined" ? await caches.match(url) : undefined;
-    return hit ? (((await hit.json()) as { map?: string }).map ?? null) : null;
+    return (await fetchManifest()).map ?? null; // offline, the service worker answers with its saved copy
   } catch {
     return null;
   }

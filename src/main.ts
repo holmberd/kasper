@@ -1,7 +1,7 @@
 /** Page wiring: one input box in, plain text out. */
 import "./styles.css";
 import { Engine, replyText, type Reply } from "./commands/engine";
-import { openRemoteStore } from "./db/client";
+import { loadGrid } from "./data/grid-data";
 import { CommandHistory } from "./ui/history";
 import { Output } from "./ui/output";
 import { MapView } from "./ui/map-view";
@@ -160,33 +160,22 @@ window.addEventListener("popstate", () => {
   });
 });
 
+/**
+ * Start in grid mode with just the grid file (data/grid.<hash>.json, about 160 KB compressed).
+ * The room database (data/discworld.<hash>.db) is for the hidden room mode and is not loaded.
+ */
 async function start(): Promise<void> {
   input.focus();
-  output.status("Loading the map data. The first visit downloads about 2 megabytes.", true);
-  let lastPercent = -1;
+  output.status("Loading the map.", true);
   try {
-    const store = await openRemoteStore({
-      onProgress(loaded, total, cached) {
-        if (cached) return;
-        const percent = total ? Math.floor((loaded / total) * 100) : 0;
-        if (percent !== lastPercent && percent % 5 === 0) {
-          lastPercent = percent;
-          output.status(`Downloading the map data: ${percent} percent.`, false);
-        }
-      },
-    });
-    const e = new Engine(store, settings, { speech, saveSettings });
+    const grid = await loadGrid();
+    const e = new Engine(null, settings, { speech, saveSettings }, { grid });
     await e.init();
     engine = e;
     show(e.welcome()); // also draws the map picture, if it is on
-    const hash = e.mode === "rooms" ? roomHashFromUrl() : null;
-    if (hash) {
-      const reply = await e.openRoomByHash(hash);
-      if (reply) show(reply, true);
-    }
   } catch (err) {
     output.status(
-      `The map data could not be loaded: ${err instanceof Error ? err.message : String(err)} Check your connection and reload the page.`,
+      `The map could not be loaded: ${err instanceof Error ? err.message : String(err)} Check your connection and reload the page.`,
       true,
     );
   }

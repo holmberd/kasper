@@ -4,8 +4,9 @@ Whole-Disc grid: cuts Quow's whole-Disc terrain map (maps/discwhole.png, one pix
 20-mile cells and records, for each cell, its terrain, seas, towns, and the roads and rivers that
 cross its edges (with where each road leads and which way each river flows).
 
-Called from build_db.py, which passes the open output database; writes the `grid` and `grid_cells`
-tables and reports/grid.txt. Needs Pillow and NumPy (see scripts/requirements.txt).
+Called from build_db.py, which passes the open output database (for map-99 rooms); writes
+public/data/grid.<hash>.json, the only data the page loads at start, and reports/grid.txt.
+Needs Pillow and NumPy (see scripts/requirements.txt).
 
 Reference data, hand-edited and reviewed by a player, lives in scripts/grid/:
   terrain_legend.json  colour -> kind and default terrain name
@@ -19,6 +20,7 @@ Reference data, hand-edited and reviewed by a player, lives in scripts/grid/:
 from __future__ import annotations
 
 import collections
+import hashlib
 import json
 import math
 import sqlite3
@@ -31,6 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 GRID_DIR = ROOT / "scripts" / "grid"
 IMAGE = ROOT / "maps" / "discwhole.png"
 REPORT = ROOT / "reports" / "grid.txt"
+OUT_DIR = ROOT / "public" / "data"
 
 CELL = 20
 # Aligned so Ankh-Morpork's cell is x 1165-1184, y 3725-3744: its 10x10 red marker (x 1170-1179,
@@ -617,20 +620,21 @@ def build(out: sqlite3.Connection, hotzones: list[dict]) -> dict:
             cells.append((c + 1, r + 1, js))
             samples[(c + 1, r + 1)] = data
 
-    out.executescript("""
-    CREATE TABLE grid (cell INTEGER NOT NULL, cols INTEGER NOT NULL, rows INTEGER NOT NULL,
-                       origin_x INTEGER NOT NULL, origin_y INTEGER NOT NULL,
-                       start_col INTEGER NOT NULL, start_row INTEGER NOT NULL);
-    CREATE TABLE grid_cells (col INTEGER NOT NULL, row INTEGER NOT NULL, data TEXT NOT NULL,
-                             PRIMARY KEY (col, row)) WITHOUT ROWID;
-    """)
-    out.execute("INSERT INTO grid VALUES (?,?,?,?,?,?,?)", (CELL, cols, rows, ORIGIN_X, ORIGIN_Y, start_col, start_row))
-    out.executemany("INSERT INTO grid_cells VALUES (?,?,?)", cells)
-    out.commit()
+    # The grid is its own small file, so the page can open without the room database.
+    # Cells are keyed "col,row"; missing cells are unknown.
+    grid = {"cell": CELL, "cols": cols, "rows": rows, "originX": ORIGIN_X, "originY": ORIGIN_Y,
+            "startCol": start_col, "startRow": start_row,
+            "cells": {f"{c},{r}": json.loads(js) for c, r, js in cells}}
+    body = json.dumps(grid, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    name = f"grid.{hashlib.sha256(body).hexdigest()[:12]}.json"
+    for old in OUT_DIR.glob("grid.*.json"):
+        if old.name != name:
+            old.unlink()
+    (OUT_DIR / name).write_bytes(body)
 
     write_report(cols, rows, start_col, start_row, colour_px, legend, unidentified, uncertain, unmatched,
                  places, river_names, sea_names, samples, labels_filled, area_names)
-    return {"grid_cells": len(cells), "grid_cols": cols, "grid_rows": rows}
+    return {"file": name, "bytes": len(body), "cells": len(cells)}
 
 
 def cell_of(x: float, y: float) -> tuple[int, int]:

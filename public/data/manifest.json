@@ -1,8 +1,10 @@
 {
-  "db": "discworld.4f26612ac176.db",
-  "version": "4f26612ac176",
-  "bytes": 5349376,
+  "db": "discworld.1884c0fec20e.db",
+  "version": "1884c0fec20e",
+  "bytes": 3174400,
   "map": "map.0c1123c4784b.png",
+  "grid": "grid.5d4a5e810c28.json",
+  "gridBytes": 2129153,
   "counts": {
     "rooms": 18763,
     "exits": 36899,

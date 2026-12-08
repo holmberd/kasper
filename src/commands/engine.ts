@@ -4,6 +4,7 @@
  */
 import { GENERAL_HELP, HELP_PAGE_NOTE } from "../content/help-topics";
 import { OVERVIEW_SECTIONS, WORLD_MORE, WORLD_SUMMARY, findSection } from "../content/overview";
+import type { GridData } from "../data/grid-data";
 import type { AsyncStore } from "../data/store";
 import { WORLD_MAP } from "../data/store";
 import type {
@@ -67,6 +68,8 @@ export interface EngineHooks {
 export interface EngineOptions {
   /** "grid" (default): move across the whole-Disc map in squares. "rooms": walk Quow's rooms (hidden for now). */
   mode?: Mode;
+  /** The whole-Disc grid (data/grid.<hash>.json); all grid mode needs. */
+  grid?: GridData;
 }
 
 interface Results {
@@ -95,28 +98,44 @@ export class Engine {
   private anchors = new Map<number, Anchor>();
   readonly mode: Mode;
   private grid: GridInfo | null = null;
+  private readonly gridData: GridData | null;
   /** Current grid square (columns and rows count from 1). */
   private cell = { col: 1, row: 1 };
 
   constructor(
-    private readonly store: AsyncStore,
+    /** The room database: only room mode needs it, so the page does not load it. */
+    private readonly store: AsyncStore | null,
     readonly settings: Settings,
     private readonly hooks: EngineHooks,
     options: EngineOptions = {},
   ) {
     this.mode = options.mode ?? "grid";
+    this.gridData = options.grid ?? null;
+  }
+
+  /** The room database, for the room commands (hidden in grid mode, so never reached there). */
+  private get db(): AsyncStore {
+    if (!this.store) throw new Error("The room map is not loaded.");
+    return this.store;
   }
 
   async init(): Promise<void> {
-    const [maps, parts, landmarks, anchors, grid] = await Promise.all([
-      this.store.maps(), this.store.mapParts(), this.store.landmarks(), this.store.anchors(), this.store.gridInfo(),
-    ]);
-    this.maps = new Map(maps.map((m) => [m.mapId, m]));
-    this.parts = parts;
-    this.landmarks = landmarks;
-    this.anchors = new Map(anchors.map((a) => [a.mapId, a]));
-    this.grid = grid;
-    if (grid) this.cell = { col: grid.startCol, row: grid.startRow };
+    if (this.store) {
+      const [maps, parts, landmarks, anchors] = await Promise.all([
+        this.db.maps(), this.db.mapParts(), this.db.landmarks(), this.db.anchors(),
+      ]);
+      this.maps = new Map(maps.map((m) => [m.mapId, m]));
+      this.parts = parts;
+      this.landmarks = landmarks;
+      this.anchors = new Map(anchors.map((a) => [a.mapId, a]));
+    }
+    this.grid = this.gridData?.info ?? null;
+    if (this.grid) this.cell = { col: this.grid.startCol, row: this.grid.startRow };
+  }
+
+  /** One grid square's data, or null when it is all unknown. */
+  private squareData(col: number, row: number) {
+    return this.gridData?.cell(col, row) ?? null;
   }
 
   /** The current grid square, for tests and the page. */
@@ -163,7 +182,7 @@ export class Engine {
 
   /** Go to a room from the page address (#room=...), e.g. on load or browser Back. */
   async openRoomByHash(hash: string, heading = "Room"): Promise<Reply | null> {
-    const room = await this.store.roomByHash(hash);
+    const room = await this.db.roomByHash(hash);
     if (!room) return null;
     const reply = await this.goTo(room, heading);
     this.last = reply;
@@ -263,7 +282,7 @@ export class Engine {
     if (remember && this.current && this.current.id !== room.id) this.backStack.push(this.current.id);
     if (this.backStack.length > 500) this.backStack.splice(0, this.backStack.length - 500);
     this.current = room;
-    this.exits = await this.store.exits(room.id);
+    this.exits = await this.db.exits(room.id);
     this.options = exitOptions(this.exits);
     return this.reply(heading, [...before, ...(await this.fullRoomBlocks(room, this.exits)), ...after], { room });
   }
@@ -294,7 +313,7 @@ export class Engine {
       text = `${args.slice(0, brace.index)} ${args.slice((brace.index ?? 0) + brace[0].length)}`.replace(/\s+/g, " ").trim();
       const areaText = brace[1].trim();
       if (areaText) {
-        area = await this.store.area(areaText);
+        area = await this.db.area(areaText);
         if (!area) {
           return this.reply(heading, [
             p(`I don't know the area ${areaText}. Areas use place shortcuts, such as am, ephebe, bp or uu. Type help place for more.`),
@@ -304,12 +323,12 @@ export class Engine {
     }
     // Like Quow: room titles are only searched with 3 or more letters, but a shortcut
     // (am, uu, bp, drum...) is always offered, as the last numbered result.
-    const alias = area ? null : await this.store.alias(text);
-    const shortcutRoom = alias ? await this.store.roomById(alias.room) : null;
+    const alias = area ? null : await this.db.alias(text);
+    const shortcutRoom = alias ? await this.db.roomById(alias.room) : null;
     if (text.length < 3 && !shortcutRoom) {
       return this.reply(heading, [p("Type at least 3 letters to search, for example place drum.")]);
     }
-    const hits = text.length < 3 ? [] : await this.store.search(text, area?.mapIds);
+    const hits = text.length < 3 ? [] : await this.db.search(text, area?.mapIds);
     if (alias && shortcutRoom) {
       hits.push({ id: shortcutRoom.id, short: shortcutRoom.short, mapId: shortcutRoom.mapId, mapName: this.mapName(shortcutRoom.mapId), shortcut: alias.title });
     }
@@ -379,7 +398,7 @@ export class Engine {
     const r = this.results;
     if (!r) return this.reply(heading, [p("There are no search results yet. Type place followed by a name, for example place drum.")]);
     if (n < 1 || n > r.hits.length) return this.reply(heading, [p(this.outOfRange(n, r.hits.length))]);
-    const room = await this.store.roomById(r.hits[n - 1].id);
+    const room = await this.db.roomById(r.hits[n - 1].id);
     if (!room) return this.reply(heading, [p("That room is missing from the map data.")]);
     return this.goTo(room, heading);
   }
@@ -401,7 +420,7 @@ export class Engine {
 
   private async moveThrough(option: ExitOption, heading: string): Promise<Reply> {
     const exit = this.exits[option.index];
-    const room = exit ? await this.store.roomById(exit.toId) : null;
+    const room = exit ? await this.db.roomById(exit.toId) : null;
     if (!room) return this.reply(heading, [p("That exit leads to a room missing from the map data.")]);
     return this.goTo(room, heading);
   }
@@ -409,7 +428,7 @@ export class Engine {
   private async back(heading: string): Promise<Reply> {
     while (this.backStack.length) {
       const id = this.backStack.pop()!;
-      const room = await this.store.roomById(id);
+      const room = await this.db.roomById(id);
       if (room) return this.goTo(room, heading, [], [], false);
     }
     return this.reply(heading, [p("There is nowhere to go back to yet.")]);
@@ -426,7 +445,7 @@ export class Engine {
     const g = this.grid;
     if (!g) return this.noGrid(heading);
     const { col, row } = this.cell;
-    return this.reply(heading, cellLines(await this.store.gridCell(col, row), col, row, g).map(p));
+    return this.reply(heading, cellLines(this.squareData(col, row), col, row, g).map(p));
   }
 
   /** Move one square; the direction is the word typed ("n", "northeast"). */
@@ -454,7 +473,7 @@ export class Engine {
     }
     const { col, row } = this.cell;
     if (moved === 0) return this.reply(heading, [p(blockedLine(dir, col, row, g)), p(positionLine(col, row, g))]);
-    const lines = cellLines(await this.store.gridCell(col, row), col, row, g).map(p);
+    const lines = cellLines(this.squareData(col, row), col, row, g).map(p);
     if (count === 1) return this.reply(heading, lines);
     const summary = moved === count ? `You move ${plural(moved, "square")} ${dir}.` : `You move ${moved} of ${count} squares ${dir}, to the edge of the map.`;
     return this.reply(heading, [p(summary), ...lines]);
@@ -486,7 +505,7 @@ export class Engine {
       return this.reply(heading, [p(`There is no row ${row}, column ${col}. ${usage}`)]);
     }
     this.cell = { col, row };
-    const lines = cellLines(await this.store.gridCell(col, row), col, row, g).map(p);
+    const lines = cellLines(this.squareData(col, row), col, row, g).map(p);
     return this.reply(heading, [p(`You go to row ${row}, column ${col}.`), ...lines]);
   }
 
@@ -495,7 +514,7 @@ export class Engine {
     const g = this.grid;
     if (!g) return this.noGrid(heading);
     this.cell = { col: g.startCol, row: g.startRow };
-    const lines = cellLines(await this.store.gridCell(g.startCol, g.startRow), g.startCol, g.startRow, g).map(p);
+    const lines = cellLines(this.squareData(g.startCol, g.startRow), g.startCol, g.startRow, g).map(p);
     return this.reply(heading, [p("You go back to the start."), ...lines]);
   }
 
@@ -575,7 +594,7 @@ export class Engine {
    */
   private async locationBlocks(room: Room): Promise<Block[]> {
     const map = this.maps.get(room.mapId);
-    const around = await this.store.surroundings(room.id);
+    const around = await this.db.surroundings(room.id);
     const blocks: Block[] = [];
     const on = around.onStreets.length ? ` On ${joinAnd(around.onStreets)}.` : "";
 
@@ -595,12 +614,12 @@ export class Engine {
       let line = this.mapName(room.mapId);
       if (part) line += `, ${part.name} area`;
       if (pos) line += `, ${pos}`;
-      const parentId = await this.store.parentRegion(room.mapId);
+      const parentId = await this.db.parentRegion(room.mapId);
       const parent = parentId !== null ? this.maps.get(parentId) : undefined;
       line += ".";
       if (parent) {
         // Like Quow: find the nearest room on the parent map, and say where that is.
-        const out = await this.store.nearestOnMap(room.id, parent.mapId);
+        const out = await this.db.nearestOnMap(room.id, parent.mapId);
         const outPos = out ? mapPosition(parent, out.room.x, out.room.y, this.partAt(out.room)) : null;
         line += ` Part of ${parent.name}${outPos ? `, ${outPos}` : ""}.`;
       } else if (!part && !pos) {
@@ -649,13 +668,13 @@ export class Engine {
       const r = this.results;
       if (!r) return this.reply(heading, [p("There are no search results yet. Type place followed by a name first.")]);
       if (n < 1 || n > r.hits.length) return this.reply(heading, [p(this.outOfRange(n, r.hits.length))]);
-      target = await this.store.roomById(r.hits[n - 1].id);
+      target = await this.db.roomById(r.hits[n - 1].id);
       label = `Result ${n}, ${r.hits[n - 1].short},`;
     }
     if (!target) {
-      const alias = await this.store.alias(query);
+      const alias = await this.db.alias(query);
       if (alias) {
-        target = await this.store.roomById(alias.room);
+        target = await this.db.roomById(alias.room);
         label = alias.title;
       }
     }
@@ -663,20 +682,20 @@ export class Engine {
       const q = query.replace(/^the\s+/, "");
       const lm = this.landmarks.find((l) => l.name.toLowerCase().replace(/^the\s+/, "") === q);
       if (lm) {
-        target = await this.store.roomById(lm.room);
+        target = await this.db.roomById(lm.room);
         label = lm.name;
       }
     }
     if (!target) {
       if (query.length < 3) return this.reply(heading, [p("Type at least 3 letters of a place name, for example direction drum.")]);
-      const found = await this.store.nearestMatch(here.id, query);
+      const found = await this.db.nearestMatch(here.id, query);
       if (found) {
         target = found.room;
         steps = found.steps;
         nearest = true;
         label = `The nearest room matching ${query}, ${found.room.short},`;
       } else {
-        const hits = await this.store.search(query);
+        const hits = await this.db.search(query);
         if (!hits.length) return this.reply(heading, [p(`No rooms match ${query}.`)]);
         return this.reply(heading, [
           p(`${plural(hits.length, "room")} ${hits.length === 1 ? "matches" : "match"} ${query}, but none can be reached on foot from here. Type place ${query} to list them.`),
@@ -686,7 +705,7 @@ export class Engine {
     if (!target) return this.reply(heading, [p("That place is missing from the map data.")]);
     if (target.id === here.id) return this.reply(heading, [p(nearest ? `You are in a room matching ${query} now.` : "You are already there.")]);
 
-    if (steps === undefined) steps = await this.store.path(here.id, target.id);
+    if (steps === undefined) steps = await this.db.path(here.id, target.id);
     const name = capitalise(label);
     const targetMap = this.mapName(target.mapId);
     const region =

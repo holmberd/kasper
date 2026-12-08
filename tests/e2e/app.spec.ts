@@ -57,6 +57,15 @@ test("keyboard journey across the grid: look and move", async ({ page }) => {
   await expectNoAxeViolations(page);
 });
 
+test("the page loads only the small grid file, not the room database", async ({ page }) => {
+  const requested: string[] = [];
+  page.on("request", (r) => requested.push(new URL(r.url()).pathname));
+  await ready(page);
+  await run(page, "e 2", "Sto-Lat is here.");
+  expect(requested.some((u) => /\/data\/grid\.[0-9a-f]+\.json$/.test(u))).toBe(true);
+  expect(requested.filter((u) => /\.db$|\.wasm$|worker/.test(u))).toEqual([]);
+});
+
 test("the command box is the only thing that can take focus", async ({ page }) => {
   await ready(page);
   await run(page, "look", "Ankh-Morpork is here.");

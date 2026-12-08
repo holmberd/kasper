@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { replyText } from "../../src/commands/engine";
 import type { GridInfo } from "../../src/data/types";
 import { blockedLine, cellLines, edgeLine, gridDirection } from "../../src/describe/grid";
-import { makeEngine, openStore, type TestEngine } from "./helpers";
+import { makeEngine, openGrid, type TestEngine } from "./helpers";
 
 const info: GridInfo = { cell: 20, originX: -15, originY: -15, cols: 292, rows: 251, startCol: 60, startRow: 188 };
 
@@ -58,10 +58,10 @@ describe("grid wording", () => {
 
 describe("grid data", () => {
   it("covers the whole map in 20-mile squares, starting over Ankh-Morpork", () => {
-    const store = openStore();
-    expect(store.gridInfo()).toEqual(info);
-    expect(store.gridCell(3, 3)).toBeNull(); // the black top-left of Quow's map
-    const am = store.gridCell(60, 188)!;
+    const grid = openGrid();
+    expect(grid.info).toEqual(info);
+    expect(grid.cell(3, 3)).toBeNull(); // the black top-left of Quow's map
+    const am = grid.cell(60, 188)!;
     expect(am.pl).toContainEqual({ n: "Ankh-Morpork", d: "centre" });
     expect(am.v).toContainEqual({ n: "the river Ankh", in: ["east"], out: ["west"] });
   });
@@ -196,12 +196,7 @@ describe("grid navigation", () => {
 describe("town and city descriptions", () => {
   it("are all for places on the grid, so none is silently unused", async () => {
     const { PLACE_DESCRIPTIONS } = await import("../../src/content/places");
-    const store = openStore();
-    const g = store.gridInfo()!;
-    const names = new Set<string>();
-    for (let row = 1; row <= g.rows; row++) {
-      for (let col = 1; col <= g.cols; col++) for (const p of store.gridCell(col, row)?.pl ?? []) names.add(p.n);
-    }
+    const names = openGrid().placeNames();
     for (const name of Object.keys(PLACE_DESCRIPTIONS)) expect(names.has(name), name).toBe(true);
   });
 });

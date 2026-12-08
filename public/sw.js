@@ -1,5 +1,5 @@
-/* Offline support for the app shell. The map database itself is cached by the database worker. */
-const CACHE = "dmr-shell-v1";
+/* Offline support: the app shell, the data manifest, the grid file and the map picture. */
+const CACHE = "dmr-shell-v2";
 const SHELL = ["./", "./index.html", "./help.html", "./world.html", "./manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -20,10 +20,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
-  if (/\/data\/(manifest\.json|discworld\.[0-9a-f]+\.db)$/.test(url.pathname)) return; // the worker caches these
+  if (/\/data\/discworld\.[0-9a-f]+\.db$/.test(url.pathname)) return; // room mode's database worker caches it
 
-  if (req.mode === "navigate") {
-    // Network first, so a new version is picked up; fall back to the cached page offline.
+  // Pages and the data manifest: network first, so a new version is picked up; the saved copy offline.
+  if (req.mode === "navigate" || url.pathname.endsWith("/data/manifest.json")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html"))),
+        .catch(() => caches.match(req).then((r) => r || (req.mode === "navigate" ? caches.match("./index.html") : r))),
     );
     return;
   }

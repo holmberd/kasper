@@ -17,14 +17,14 @@ npm run test:e2e    # browser tests (Playwright + axe): desktop, Pixel 7, iPhone
 npm run build       # type-check and build static files into dist/
 ```
 
-`dist/` is a static site: host it anywhere. The map DB (about 5.4 MB, including the grid) is downloaded once, kept in the Cache API, and opened in memory with SQLite WASM inside a Web Worker. A service worker makes later visits work offline.
+`dist/` is a static site: host it anywhere. The page loads only the grid file, `data/grid.<hash>.json` (2.1 MB, about 160 KB compressed), and the map picture when `map on` is used. The room database (`data/discworld.<hash>.db`, 3.2 MB) is still built and shipped, for the hidden room mode, but is not loaded; that mode would open it with SQLite WASM in a Web Worker (`src/db/`). A service worker makes later visits work offline.
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
 | `scripts/build_db.py` | Builds the browser DB: copies rooms and exits, and which rooms are shops; parses Quow's Lua tables (map names, place shortcuts, whole-Disc landmarks, map areas, region groups); writes `reports/bearings.txt`. |
-| `scripts/build_grid.py` | Cuts Quow's whole-Disc terrain map (`maps/discwhole.png`, one pixel per mile) into 20-mile squares: terrain, seas, towns, roads (followed to the first town) and rivers (flow worked out from distance to the sea). Writes the `grid` and `grid_cells` tables and `reports/grid.txt`, which lists uncertain terrain and unnamed town markers to review. |
+| `scripts/build_grid.py` | Cuts Quow's whole-Disc terrain map (`maps/discwhole.png`, one pixel per mile) into 20-mile squares: terrain, seas, towns, roads (followed to the first town) and rivers (flow worked out from distance to the sea). Writes `public/data/grid.<hash>.json` (the only data the page loads) and `reports/grid.txt`, which lists uncertain terrain and unnamed town markers to review. |
 | `scripts/grid/` | Hand-edited reference data for the grid: the colour key, terrain names by region (from the Discworld MUD wiki, saved in `wiki-terrains.md`), named areas, seas and rivers, and extra town names (`places.json`, for the unnamed settlements in the report). |
 | `src/commands/registry.ts` | Every command's names, syntax and help text, and which mode it belongs to. Parser, `help` and `help.html` are generated from it. |
 | `src/commands/parser.ts` | Input normalisation (dictation-friendly), precedence rules, exit prefixes, did-you-mean. |
